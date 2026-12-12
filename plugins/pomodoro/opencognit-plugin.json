@@ -1,8 +1,8 @@
 {
   "id": "pomodoro",
   "name": "Pomodoro",
-  "version": "1.0.0",
-  "description": "Focus timer: work, short break, long break, with a notification at every switch.",
+  "version": "1.1.0",
+  "description": "Focus timer with its own panel: work, short break, long break, with a notification at every switch.",
   "author": "OpenCognit",
   "license": "MIT",
   "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/pomodoro",
@@ -39,12 +39,20 @@
         "type": "boolean",
         "default": false
       }
+    ],
+    "panels": [
+      {
+        "id": "timer",
+        "title": "Pomodoro",
+        "icon": "clock",
+        "entry": "panel.html"
+      }
     ]
   },
   "locales": {
     "de": {
       "name": "Pomodoro",
-      "description": "Fokus-Timer: arbeiten, kurze Pause, lange Pause, mit Meldung bei jedem Wechsel.",
+      "description": "Fokus-Timer mit eigenem Panel: arbeiten, kurze Pause, lange Pause, mit Meldung bei jedem Wechsel.",
       "settings": {
         "workMinutes": {
           "label": "Fokus (Minuten)"
@@ -61,6 +69,9 @@
         "autoStart": {
           "label": "Nächste Phase von selbst starten"
         }
+      },
+      "panels": {
+        "timer": "Pomodoro"
       }
     }
   }

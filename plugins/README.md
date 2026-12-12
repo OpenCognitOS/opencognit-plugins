@@ -7,7 +7,9 @@ One folder per plugin. Each is listed in the catalog with a fixed commit.
 | [daily-report](daily-report) | Finished today vs. still open, on command or every evening | reads tasks |
 | [webhook-notify](webhook-notify) | Slack, Discord or ntfy message when an agent is done or asks | sees agents; Slack, Discord, ntfy.sh |
 | [telegram](telegram) | Agent status on Telegram, answer from your phone | messages agents; api.telegram.org |
-| [pomodoro](pomodoro) | Focus timer with notifications | none |
+| [pomodoro](pomodoro) | Focus timer with its own panel and notifications | none |
+| [notes](notes) | One note per workspace in the side panel; hand it to an agent or make a task | messages agents, creates tasks |
+| [dev-toolbox](dev-toolbox) | JSON, Base64, JWT, URL, UUID, timestamps and hashes in the side panel | none |
 | [sentry-issues](sentry-issues) | Unresolved Sentry issues as tasks on the board | creates tasks; sentry.io |
 | [todoist](todoist) | Open Todoist tasks onto the board; optionally closes them there | creates tasks; api.todoist.com |
 | [trello](trello) | Open Trello cards assigned to you onto the board | creates tasks; api.trello.com |

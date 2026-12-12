@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="panel.css">
+<style>
+  body { display: flex; flex-direction: column; align-items: stretch; }
+  .ring { --p: 0; --c: var(--danger); width: min(250px, 70vw); aspect-ratio: 1; margin: 28px auto 18px; border-radius: 50%; display: grid; place-items: center; position: relative;
+    background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--hover) 0); transition: --p .4s; }
+  .ring::before { content: ''; position: absolute; inset: 11px; border-radius: 50%; background: var(--bg); }
+  .ring.break { --c: var(--success); }
+  .ring > div { position: relative; text-align: center; }
+  .time { font-size: 56px; font-weight: 600; letter-spacing: -.02em; color: var(--strong); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .phase { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 20px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--faint); }
+  .dots i.f { background: var(--danger); border-color: var(--danger); }
+  .center { justify-content: center; }
+  .list { margin-top: 26px; border-top: 1px solid var(--border); }
+  .li { display: flex; justify-content: space-between; padding: 9px 2px; border-bottom: 1px solid var(--border); }
+  .li span:last-child { color: var(--muted); }
+  .wait { text-align: center; margin-top: 40px; }
+</style>
+</head>
+<body>
+  <div class="ring" id="ring"><div><div class="time" id="time">--:--</div><div class="phase" id="phase"></div></div></div>
+  <div class="dots" id="dots"></div>
+  <div class="row center">
+    <button class="primary" id="toggle"></button>
+    <button id="skip"></button>
+    <button id="reset"></button>
+  </div>
+  <div class="list" id="list"></div>
+  <script src="panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "id": "dev-toolbox",
+  "name": "Dev Toolbox",
+  "version": "1.0.0",
+  "description": "Small developer tools in the side panel: JSON, Base64, JWT, URL, UUID, timestamps and hashes. Everything stays on your machine.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/dev-toolbox",
+  "contributes": {
+    "panels": [{ "id": "toolbox", "title": "Dev Toolbox", "icon": "code", "entry": "panel.html", "keepAlive": true }]
+  },
+  "locales": {
+    "de": {
+      "description": "Kleine Entwickler-Werkzeuge im Seitenpanel: JSON, Base64, JWT, URL, UUID, Zeitstempel und Hashes. Alles bleibt auf deinem Rechner."
+    }
+  }
+}

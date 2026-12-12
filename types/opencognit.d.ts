@@ -9,13 +9,25 @@ interface OcTask { id: string; workspaceId: string; title: string; notes: string
 type OcSettingValue = string | number | boolean | null
 interface OcSession { id: string; label: string; workspaceId: string; cli: string; state: string | null }
 interface OcResponse { status: number; headers: Record<string, string>; body: string }
+interface OcPanelContext { workspaceId: string | null; workspaceName: string | null; locale: string }
 
 declare const opencognit: {
   on(event: 'session.done' | 'session.question', handler: (e: OcSessionEvent) => void): () => void
   on(event: 'task.done', handler: (e: OcTaskEvent) => void): () => void
   on(event: 'settings.changed', handler: () => void): () => void
+  // panel ⇄ background of the same plugin; in the background, panel is the sender's panel id
+  on(event: 'panel.message', handler: (e: { panel: string; data: unknown }) => void): () => void
+  on(event: 'panel.opened' | 'panel.closed', handler: (e: { panel: string }) => void): () => void
+  // inside a panel: the active workspace changed
+  on(event: 'context', handler: (e: OcPanelContext) => void): () => void
+  panel: {
+    // in a panel: to the background; in the background: to all open panels (or only `panel`). JSON, max. 64 KB
+    post(data: unknown, panel?: string): Promise<boolean>
+    // in a panel: active workspace (null until the app sent it; listen to 'context')
+    context(): OcPanelContext | null
+  }
   locale(): Promise<'de' | 'en'>
-  // only within 10 s after the user ran one of your commands
+  // only within 10 s after the user ran one of your commands or clicked/typed in your panel
   clipboard: { write(text: string): Promise<true> }
   settings: { get(): Promise<Record<string, OcSettingValue>>; get(key: string): Promise<OcSettingValue> }
   commands: { register(id: string, title: string, run: () => unknown): Promise<true> }

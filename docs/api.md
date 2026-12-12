@@ -99,6 +99,35 @@ under Settings → Appearance → Style.
 - `accentText` (text on accent buttons) is optional; the app picks black or white.
 - The OpenCognit logo stays gold, and corners keep the app's radius. A theme only changes colors.
 
+## Panels
+
+A panel is your own view in the side panel. All panels share **one** tab, “Plugins”; the user picks
+a panel from its menu. A panel is an HTML page from your plugin folder:
+
+```json
+"contributes": {
+  "panels": [{ "id": "notes", "title": "Notes", "icon": "fileText", "entry": "panel.html", "keepAlive": false }]
+}
+```
+
+- At most 4 panels per plugin; `title` up to 30 characters; translate it in `locales.de.panels`.
+- `icon` is one of the app's icons: `puzzle`, `clock`, `fileText`, `pencil`, `code`, `kanban`, `chart`, `bell`, `globe`,
+  `sparkles`, `star`, `terminal`, `layers`, `message`, `image`, `tag`, `palette`, `search`, `keyboard`, `target`,
+  `sliders`, `inbox`, `shield`, `key`.
+- `keepAlive: true` keeps the page loaded while the user looks at other tabs (otherwise it is closed and opened again).
+- The page runs isolated like the plugin itself: no Node, no files, no outside network. Scripts, styles, images and
+  fonts load only from your folder; inline styles are fine, inline scripts and `eval` are not.
+- The page gets the same `opencognit` object with the same permissions. A panel needs no `main`; a plugin with
+  `main` and a panel has both: the background keeps running, the panel shows it.
+- Panel and background talk with `opencognit.panel.post(data)` and `opencognit.on('panel.message', …)`.
+  The background hears `panel.opened` / `panel.closed`.
+- `opencognit.panel.context()` and the `context` event tell the panel which workspace is active.
+- The app's colors arrive as CSS variables, so a panel looks right in every style and theme:
+  `--oc-bg`, `--oc-surface`, `--oc-input`, `--oc-hover`, `--oc-border`, `--oc-border-strong`, `--oc-text`,
+  `--oc-text-strong`, `--oc-muted`, `--oc-faint`, `--oc-accent`, `--oc-accent-fg`, `--oc-success`, `--oc-warning`,
+  `--oc-danger`, `--oc-font`, `--oc-mono`, `--oc-radius`.
+- A click or key press in the panel counts like a command: `clipboard.write` works right after it.
+
 ## Translations
 
 ```json
@@ -181,4 +210,4 @@ Tasks from `tasks.list` carry `createdAt` and `updatedAt` (milliseconds).
 
 ## Coming next
 
-Panels (your own view in the sidebar) and tools for agents.
+Status bar items and tools for agents.

@@ -1,0 +1,20 @@
+{
+  "id": "notes",
+  "name": "Notes",
+  "version": "1.0.0",
+  "description": "One note per workspace in the side panel. Hand it to an agent or turn it into a task.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/notes",
+  "contributes": {
+    "panels": [{ "id": "notes", "title": "Notes", "icon": "fileText", "entry": "panel.html" }]
+  },
+  "permissions": { "tasks": "write", "sessions": "write" },
+  "locales": {
+    "de": {
+      "name": "Notizen",
+      "description": "Eine Notiz je Workspace im Seitenpanel. Gib sie an einen Agenten oder mach eine Aufgabe daraus.",
+      "panels": { "notes": "Notizen" }
+    }
+  }
+}

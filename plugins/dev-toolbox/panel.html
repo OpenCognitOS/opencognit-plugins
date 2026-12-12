@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="panel.css">
+<style>
+  body { padding-top: 8px; }
+  textarea { min-height: 110px; resize: vertical; }
+  .out { max-height: 46vh; overflow: auto; }
+  .bar { margin-top: 12px; }
+  .k { color: var(--accent); } .s { color: var(--success); } .n { color: var(--warning); } .b { color: var(--danger); }
+</style>
+</head>
+<body>
+  <div class="chips" id="tools"></div>
+  <div class="label" id="inLabel"></div>
+  <textarea id="input" class="mono" spellcheck="false"></textarea>
+  <div class="row bar" id="actions"></div>
+  <div class="label" id="outLabel"></div>
+  <div class="out mono" id="output"></div>
+  <div class="row bar"><button class="primary" id="copy"></button><span class="faint" id="note"></span></div>
+  <script src="panel.js"></script>
+</body>
+</html>
