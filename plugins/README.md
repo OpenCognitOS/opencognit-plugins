@@ -19,5 +19,8 @@ One folder per plugin. Each is listed in the catalog with a fixed commit.
 | [google-chat](google-chat) | Google Chat message when an agent is done or asks | sees agents; chat.googleapis.com |
 | [standup](standup) | Standup text from the board, to the clipboard | reads tasks |
 | [weekly-report](weekly-report) | Weekly report per workspace, to the clipboard | reads tasks |
+| [dracula-theme](dracula-theme) | Dracula theme for app, terminals and editor | none (data only) |
+| [nord-theme](nord-theme) | Nord theme | none (data only) |
+| [catppuccin-theme](catppuccin-theme) | Catppuccin in four flavors (Latte, Frappé, Macchiato, Mocha) | none (data only) |
 
 Ported plugins keep the original license as `LICENSE-ORIGINAL` and name the original author in their README.

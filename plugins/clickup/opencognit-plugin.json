@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "Brings the open ClickUp tasks assigned to you onto the board.",
   "author": "OpenCognit",
+  "license": "MIT",
   "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/clickup",
   "main": "plugin.js",
   "permissions": {

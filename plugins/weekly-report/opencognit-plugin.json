@@ -2,6 +2,7 @@
   "id": "weekly-report",
   "version": "1.0.0",
   "author": "OpenCognit",
+  "license": "MIT",
   "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/weekly-report",
   "main": "plugin.js",
   "name": "Weekly report",

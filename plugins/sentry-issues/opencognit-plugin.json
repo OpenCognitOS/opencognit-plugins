@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "Brings unresolved Sentry issues onto the board as tasks, so an agent can pick them up.",
   "author": "OpenCognit",
+  "license": "MIT",
   "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/sentry-issues",
   "main": "plugin.js",
   "permissions": {

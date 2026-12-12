@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "Posts to Slack, Discord or ntfy when an agent is done or asks something.",
   "author": "OpenCognit",
+  "license": "MIT",
   "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/webhook-notify",
   "main": "plugin.js",
   "permissions": {

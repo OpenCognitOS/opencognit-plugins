@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "Your agents on Telegram: get told when one is done or asks, answer from your phone.",
   "author": "OpenCognit",
+  "license": "MIT",
   "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/telegram",
   "main": "plugin.js",
   "permissions": {

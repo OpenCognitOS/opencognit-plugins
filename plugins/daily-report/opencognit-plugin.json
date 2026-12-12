@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "What was finished on the board today and what is still open, as a command or every evening.",
   "author": "OpenCognit",
+  "license": "MIT",
   "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/daily-report",
   "main": "plugin.js",
   "permissions": {

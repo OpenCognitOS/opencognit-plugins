@@ -2,6 +2,7 @@
   "id": "google-chat",
   "version": "1.0.0",
   "author": "OpenCognit",
+  "license": "MIT",
   "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/google-chat",
   "main": "plugin.js",
   "name": "Google Chat",

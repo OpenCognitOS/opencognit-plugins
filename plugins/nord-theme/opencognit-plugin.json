@@ -1,0 +1,24 @@
+{
+  "id": "nord-theme",
+  "name": "Nord",
+  "version": "1.0.0",
+  "description": "The arctic, north-bluish Nord palette for the app, the terminals and the editor.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/nord-theme",
+  "contributes": {
+    "themes": [
+      {
+        "id": "nord",
+        "label": "Nord",
+        "path": "themes/nord.json"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Nord",
+      "description": "Die kühle, nordisch-blaue Nord-Palette für App, Terminals und Editor."
+    }
+  }
+}

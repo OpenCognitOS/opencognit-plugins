@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "Brings your open Asana tasks onto the board; optionally completes them there when done.",
   "author": "OpenCognit",
+  "license": "MIT",
   "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/asana",
   "main": "plugin.js",
   "permissions": {

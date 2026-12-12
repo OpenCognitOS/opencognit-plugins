@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "Brings the open gitlab.com issues assigned to you onto the board; optionally closes them when done.",
   "author": "OpenCognit",
+  "license": "MIT",
   "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/gitlab-issues",
   "main": "plugin.js",
   "permissions": {

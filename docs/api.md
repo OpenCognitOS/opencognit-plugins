@@ -17,6 +17,7 @@ my-plugin/
   "version": "1.2.0",
   "description": "Pulls your Asana tasks onto the board.",
   "author": "Example Ltd",
+  "license": "MIT",
   "homepage": "https://github.com/example/asana-board",
   "main": "plugin.js",
   "contributes": { "events": ["session.done", "task.done"] },
@@ -33,11 +34,15 @@ my-plugin/
 |---|---|
 | `id` | `a-z`, `0-9`, `-`; 2–41 characters; never changes |
 | `version` | semver, e.g. `1.2.0` |
-| `main` | relative path to a `.js` file inside the folder |
+| `license` | SPDX id shown on the plugin page, e.g. `MIT` |
+| `main` | relative path to a `.js` file inside the folder; leave it out for a theme-only plugin |
 | `contributes.events` | events the plugin wants (see below) |
 | `permissions` | see below; unknown permissions make the manifest invalid |
 | `contributes.settings` | form fields under Details → Settings (see below), max. 20 |
-| `locales` | translations of name, description and setting texts, e.g. `"de"` |
+| `contributes.themes` | themes (see below), max. 12 |
+| `locales` | translations of name, description, setting texts and theme names, e.g. `"de"` |
+
+Put a `preview.png` (1600×1000) next to the manifest; it is shown on the card and the plugin page.
 
 ## Settings
 
@@ -56,11 +61,49 @@ Types: `text`, `secret`, `number`, `boolean`, `select`. `secret` values are stor
 never shown again in the app; they have no default. Read them with `opencognit.settings.get()`; when the user
 saves, the plugin gets the event `settings.changed`.
 
+## Themes
+
+A theme plugin is data only: no `main`, no code, no window, no permissions. One plugin can bring several themes
+(e.g. light and dark variants), and any number of theme plugins can be installed side by side; the user picks one
+under Settings → Appearance → Style.
+
+```json
+{
+  "id": "dracula-theme", "name": "Dracula", "version": "1.0.0", "license": "MIT",
+  "contributes": { "themes": [{ "id": "dracula", "label": "Dracula", "path": "themes/dracula.json" }] }
+}
+```
+
+`themes/dracula.json` holds colors only (`#rgb`, `#rrggbb` or `#rrggbbaa`). The app derives every other color from them.
+
+```json
+{
+  "base": "dark",
+  "colors": {
+    "background": "#282a36", "sidebar": "#21222c", "surface": "#343746", "border": "#44475a",
+    "text": "#f8f8f2", "textMuted": "#a5adce", "accent": "#bd93f9",
+    "success": "#50fa7b", "warning": "#ffb86c", "danger": "#ff5555", "info": "#8be9fd"
+  },
+  "terminal": { "background": "#282a36", "foreground": "#f8f8f2", "cursor": "#f8f8f2", "selection": "#44475a",
+                "black": "#21222c", "red": "#ff5555", "…": "all 16 ANSI colors, bright ones as brightRed etc." },
+  "syntax": { "keyword": "#ff79c6", "string": "#f1fa8c", "number": "#bd93f9", "comment": "#6272a4",
+              "function": "#50fa7b", "type": "#8be9fd", "property": "#f8f8f2", "tag": "#ff79c6", "definition": "#50fa7b" }
+}
+```
+
+- Required: `base` (`dark` or `light`) and the colors `background`, `surface`, `text`, `textMuted`, `accent`.
+  Everything else is optional; missing terminal colors come from the built-in terminal colors.
+- Unknown keys or anything that is not a hex color make the theme invalid.
+- Contrast is checked: `text` on `background` and `surface` at least 4.5:1, `textMuted` 3:1,
+  `accentText` on `accent` 3:1, terminal foreground on terminal background 4.5:1.
+- `accentText` (text on accent buttons) is optional; the app picks black or white.
+- The OpenCognit logo stays gold, and corners keep the app's radius. A theme only changes colors.
+
 ## Translations
 
 ```json
 "locales": {
-  "de": { "name": "Asana im Board", "description": "…", "settings": { "token": { "label": "API-Token" } } }
+  "de": { "name": "Asana im Board", "description": "…", "settings": { "token": { "label": "API-Token" } }, "themes": { "dark": "Dunkel" } }
 }
 ```
 
@@ -138,4 +181,4 @@ Tasks from `tasks.list` carry `createdAt` and `updatedAt` (milliseconds).
 
 ## Coming next
 
-Panels (your own view in the sidebar), task sources and tools for agents.
+Panels (your own view in the sidebar) and tools for agents.

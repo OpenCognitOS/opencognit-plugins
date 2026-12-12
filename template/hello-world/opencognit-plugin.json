@@ -4,7 +4,14 @@
   "version": "0.1.0",
   "description": "Says hello and logs when an agent is done.",
   "author": "You",
+  "license": "MIT",
   "main": "plugin.js",
-  "contributes": { "events": ["session.done"] },
-  "permissions": { "sessions": "read" }
+  "contributes": {
+    "events": [
+      "session.done"
+    ]
+  },
+  "permissions": {
+    "sessions": "read"
+  }
 }

@@ -1,0 +1,39 @@
+{
+  "id": "catppuccin-theme",
+  "name": "Catppuccin",
+  "version": "1.0.0",
+  "description": "Soothing pastel theme in four flavors: Latte (light), Frappé, Macchiato and Mocha.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/catppuccin-theme",
+  "contributes": {
+    "themes": [
+      {
+        "id": "latte",
+        "label": "Catppuccin Latte",
+        "path": "themes/latte.json"
+      },
+      {
+        "id": "frappe",
+        "label": "Catppuccin Frappé",
+        "path": "themes/frappe.json"
+      },
+      {
+        "id": "macchiato",
+        "label": "Catppuccin Macchiato",
+        "path": "themes/macchiato.json"
+      },
+      {
+        "id": "mocha",
+        "label": "Catppuccin Mocha",
+        "path": "themes/mocha.json"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Catppuccin",
+      "description": "Sanftes Pastell-Design in vier Varianten: Latte (hell), Frappé, Macchiato und Mocha."
+    }
+  }
+}

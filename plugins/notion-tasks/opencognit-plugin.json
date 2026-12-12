@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "Brings open entries of a Notion database onto the board; optionally marks them done there.",
   "author": "OpenCognit",
+  "license": "MIT",
   "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/notion-tasks",
   "main": "plugin.js",
   "permissions": {

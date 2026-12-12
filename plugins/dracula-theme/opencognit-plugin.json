@@ -1,0 +1,24 @@
+{
+  "id": "dracula-theme",
+  "name": "Dracula",
+  "version": "1.0.0",
+  "description": "Dark theme with Dracula’s pink, purple and green, for the app, the terminals and the editor.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/dracula-theme",
+  "contributes": {
+    "themes": [
+      {
+        "id": "dracula",
+        "label": "Dracula",
+        "path": "themes/dracula.json"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Dracula",
+      "description": "Dunkles Design mit den Farben von Dracula (Pink, Lila, Grün) für App, Terminals und Editor."
+    }
+  }
+}
