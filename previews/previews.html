@@ -99,6 +99,25 @@
   .slack { left: 0; top: 30px; } .discord { left: 300px; top: 270px; background: #232428; } .ntfy { left: 600px; top: 500px; width: 560px; }
   .ntfy .tx { padding-left: 0; }
   .badge { font-size: 13px; background: #5865f2; color: #fff; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+
+  /* Pushover, Google Chat, Berichte */
+  .push { display: flex; flex-direction: column; gap: 16px; width: 640px; }
+  .pushcard { padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; background: #1c1f26; border-radius: 14px; }
+  .pushcard.dim { opacity: .6; }
+  .pc-top { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--muted); margin-bottom: 4px; }
+  .pc-ic { width: 26px; height: 26px; border-radius: 6px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+  .pc-tm { margin-left: auto; }
+  .pushcard b { font-size: 24px; } .pushcard span:not(.pc-ic):not(.pc-tm) { font-size: 21px; color: #c8cbd2; }
+  .gchat { width: 720px; overflow: hidden; }
+  .gmsg { display: flex; gap: 14px; padding: 18px 24px; }
+  .gmsg .av { width: 42px; height: 42px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; }
+  .gmsg .nm { font-size: 18px; font-weight: 700; } .gmsg .tm { font-weight: 400; color: var(--faint); font-size: 15px; margin-left: 6px; }
+  .gmsg .tx { font-size: 21px; margin-top: 4px; }
+  .doc { width: 660px; overflow: hidden; }
+  .doc-head { display: flex; align-items: center; padding: 18px 24px; border-bottom: 1px solid var(--line); font-size: 21px; font-weight: 650; }
+  .copied { margin-left: auto; font-size: 16px; font-weight: 600; color: var(--ok); border: 1px solid color-mix(in srgb, var(--ok) 50%, transparent); border-radius: var(--r); padding: 3px 9px; }
+  .doc-body { white-space: pre-wrap; padding: 20px 24px 24px; font-size: 18px; line-height: 1.55; color: #c8cbd2; }
+  .doc-body b { color: var(--text); }
 </style>
 </head>
 <body>
@@ -159,6 +178,60 @@ const scenes = {
       <div class="panel hook"><div class="svc"><i style="background:#3a9784"></i>ntfy</div><div class="tx">✅ Gemini · Tests ${L('ist fertig', 'is done')}</div></div>
     </div>`, 1.5),
 }
+
+// Gemeinsame Szene: Einträge eines Dienstes → Aufgaben im Board
+const source = (accent, service, items) => () =>
+  set(accent, `
+    <div class="panel issues">
+      <div class="s-head"><span class="dot"></span>${service}</div>
+      ${items.map(([t, c]) => `<div class="issue"><span class="lvl" style="background:var(--accent)"></span><div><div class="t">${t}</div>${c ? `<div class="c">${c}</div>` : ''}</div></div>`).join('')}
+    </div>
+    <div class="arrow" style="margin:0 -40px">→</div>
+    <div class="panel column">
+      <h3>${L('Zu tun', 'To do')}<span>${items.length}</span></h3>
+      ${items.map(([t]) => `<div class="card new"><div class="t">${t}</div><div class="c">${service.split(' · ')[0]}</div></div>`).join('')}
+    </div>`, 1.32)
+Object.assign(scenes, {
+  todoist: source('#e44332', 'Todoist · Inbox', [[L('Tests für den Export', 'Tests for export'), L('heute', 'today')], [L('Landingpage-Texte', 'Landing page copy'), L('morgen', 'tomorrow')]]),
+  trello: source('#2f80ed', 'Trello · Product', [[L('Design prüfen', 'Review design'), 'Sprint 12'], [L('Onboarding-Mail', 'Onboarding email'), 'Backlog']]),
+  asana: source('#f06a6a', 'Asana · Roadmap', [[L('Roadmap aktualisieren', 'Update roadmap'), 'Q1'], [L('Preise prüfen', 'Check pricing'), 'Q1']]),
+  'gitlab-issues': source('#fc6d26', 'GitLab · web', [['[#3] ' + L('CI reparieren', 'Fix CI'), 'bug'], ['[#7] ' + L('Dark Mode', 'Dark mode'), 'feature']]),
+  clickup: source('#7b68ee', 'ClickUp · Team', [[L('Onboarding bauen', 'Build onboarding'), 'in progress'], [L('API-Doku', 'API docs'), 'to do']]),
+  'notion-tasks': source('#d9d9d6', 'Notion · Tasks', [[L('Preise prüfen', 'Check pricing'), 'In progress'], [L('Changelog schreiben', 'Write changelog'), 'Not started']]),
+  pushover: () => set('#249df1', `
+    <div class="push">
+      <div class="panel pushcard"><div class="pc-top"><span class="pc-ic">P</span>Pushover<span class="pc-tm">${L('jetzt', 'now')}</span></div><b>Codex · API ${L('fragt', 'asks')}</b><span>REST ${L('oder', 'or')} GraphQL?</span></div>
+      <div class="panel pushcard dim"><div class="pc-top"><span class="pc-ic">P</span>Pushover<span class="pc-tm">2 min</span></div><b>Claude · Login ${L('ist fertig', 'is done')}</b></div>
+    </div>`, 1.5),
+  'google-chat': () => set('#34a853', `
+    <div class="panel gchat">
+      <div class="s-head"><span class="dot"></span>Google Chat · ${L('Entwicklung', 'Engineering')}</div>
+      <div class="gmsg"><span class="av">OC</span><div><div class="nm">OpenCognit <span class="tm">${L('App', 'App')} · 14:02</span></div><div class="tx">✅ <b>Claude · Login</b> ${L('ist fertig', 'is done')}</div></div></div>
+      <div class="gmsg"><span class="av">OC</span><div><div class="nm">OpenCognit <span class="tm">${L('App', 'App')} · 14:05</span></div><div class="tx">❓ <b>Codex · API</b> ${L('fragt: REST oder GraphQL?', 'asks: REST or GraphQL?')}</div></div></div>
+    </div>`, 1.45),
+  standup: () => set('#c9ccd3', `
+    <div class="panel doc">
+      <div class="doc-head">Standup<span class="copied">${L('✓ kopiert', '✓ copied')}</span></div>
+      <div class="doc-body mono"><b>${L('Erledigt', 'Done')}:</b>
+• ${L('Login repariert', 'Fixed login')}
+• ${L('Tests für den Export', 'Tests for export')}
+
+<b>${L('In Arbeit', 'In progress')}:</b>
+• ${L('Export bauen', 'Build export')}
+
+<b>${L('Als Nächstes', 'Next')}:</b>
+• ${L('Doku schreiben', 'Write docs')}</div>
+    </div>`, 1.4),
+  'weekly-report': () => set('#c9ccd3', `
+    <div class="panel doc">
+      <div class="doc-head">${L('Wochenbericht', 'Weekly report')}<span class="copied">${L('✓ kopiert', '✓ copied')}</span></div>
+      <div class="doc-body mono"><b>## ${L('Woche ab 8. Dezember', 'Week from December 8')}</b>
+
+<b>### web</b>  ${L('Erledigt (6)', 'Done (6)')} · ${L('In Arbeit (2)', 'In progress (2)')}
+<b>### api</b>  ${L('Erledigt (4)', 'Done (4)')} · ${L('In Arbeit (1)', 'In progress (1)')}
+<b>### docs</b> ${L('Erledigt (2)', 'Done (2)')}</div>
+    </div>`, 1.4),
+})
 ;(scenes[id] || scenes.telegram)()
 document.fonts.ready.then(() => (document.title = 'ready'))
 </script>

@@ -1,0 +1,92 @@
+{
+  "id": "pushover",
+  "version": "1.0.0",
+  "author": "OpenCognit",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/pushover",
+  "main": "plugin.js",
+  "name": "Pushover",
+  "description": "Push notification to your phone when an agent is done or asks something.",
+  "permissions": {
+    "sessions": "read",
+    "net": [
+      "api.pushover.net"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "session.done",
+      "session.question"
+    ],
+    "settings": [
+      {
+        "key": "user",
+        "label": "User key",
+        "type": "secret",
+        "description": "pushover.net dashboard, top right"
+      },
+      {
+        "key": "app",
+        "label": "Application token",
+        "type": "secret",
+        "description": "pushover.net → Create an application"
+      },
+      {
+        "key": "priority",
+        "label": "Priority for questions",
+        "type": "select",
+        "default": "0",
+        "options": [
+          {
+            "value": "-1",
+            "label": "quiet"
+          },
+          {
+            "value": "0",
+            "label": "normal"
+          },
+          {
+            "value": "1",
+            "label": "high (bypasses quiet hours)"
+          }
+        ]
+      },
+      {
+        "key": "onDone",
+        "label": "When an agent is done",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "onQuestion",
+        "label": "When an agent asks something",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Pushover",
+      "description": "Push-Meldung aufs Handy, wenn ein Agent fertig ist oder etwas fragt.",
+      "settings": {
+        "user": {
+          "label": "User Key",
+          "description": "pushover.net-Übersicht, oben rechts"
+        },
+        "app": {
+          "label": "Application Token",
+          "description": "pushover.net → Create an application"
+        },
+        "priority": {
+          "label": "Priorität bei Fragen"
+        },
+        "onDone": {
+          "label": "Wenn ein Agent fertig ist"
+        },
+        "onQuestion": {
+          "label": "Wenn ein Agent etwas fragt"
+        }
+      }
+    }
+  }
+}

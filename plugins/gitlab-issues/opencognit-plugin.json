@@ -1,0 +1,79 @@
+{
+  "id": "gitlab-issues",
+  "name": "GitLab issues",
+  "version": "1.0.0",
+  "description": "Brings the open gitlab.com issues assigned to you onto the board; optionally closes them when done.",
+  "author": "OpenCognit",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/gitlab-issues",
+  "main": "plugin.js",
+  "permissions": {
+    "tasks": "write",
+    "net": [
+      "gitlab.com"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "task.done"
+    ],
+    "settings": [
+      {
+        "key": "token",
+        "label": "Personal access token",
+        "type": "secret",
+        "description": "gitlab.com → Preferences → Access tokens; read_api, or api to close issues"
+      },
+      {
+        "key": "project",
+        "label": "Only this project (optional)",
+        "type": "text",
+        "placeholder": "group/project"
+      },
+      {
+        "key": "syncDone",
+        "label": "Close it there when the task is done",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "workspace",
+        "label": "Workspace",
+        "type": "text",
+        "description": "Name of the OpenCognit workspace for the tasks; empty = first one"
+      },
+      {
+        "key": "every",
+        "label": "Check every … minutes",
+        "type": "number",
+        "default": 0,
+        "description": "0 = only on command"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "GitLab-Issues",
+      "description": "Holt dir zugewiesene, offene Issues von gitlab.com ins Board; schließt sie auf Wunsch, wenn sie erledigt sind.",
+      "settings": {
+        "token": {
+          "label": "Persönlicher Zugriffstoken",
+          "description": "gitlab.com → Einstellungen → Zugriffstoken; read_api, oder api zum Schließen"
+        },
+        "project": {
+          "label": "Nur dieses Projekt (optional)"
+        },
+        "syncDone": {
+          "label": "Dort abschließen, wenn die Aufgabe erledigt ist"
+        },
+        "workspace": {
+          "label": "Workspace",
+          "description": "Name des OpenCognit-Workspace für die Aufgaben; leer = der erste"
+        },
+        "every": {
+          "label": "Alle … Minuten prüfen",
+          "description": "0 = nur per Befehl"
+        }
+      }
+    }
+  }
+}

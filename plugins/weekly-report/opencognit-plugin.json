@@ -1,0 +1,43 @@
+{
+  "id": "weekly-report",
+  "version": "1.0.0",
+  "author": "OpenCognit",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/weekly-report",
+  "main": "plugin.js",
+  "name": "Weekly report",
+  "description": "This week per workspace: what was finished, what is in progress. Copied to the clipboard as Markdown.",
+  "permissions": {
+    "tasks": "read"
+  },
+  "contributes": {
+    "settings": [
+      {
+        "key": "weekStart",
+        "label": "Week starts on",
+        "type": "select",
+        "default": "1",
+        "options": [
+          {
+            "value": "1",
+            "label": "Monday"
+          },
+          {
+            "value": "0",
+            "label": "Sunday"
+          }
+        ]
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Wochenbericht",
+      "description": "Diese Woche je Workspace: was fertig wurde, was in Arbeit ist. Als Markdown in der Zwischenablage.",
+      "settings": {
+        "weekStart": {
+          "label": "Woche beginnt am"
+        }
+      }
+    }
+  }
+}

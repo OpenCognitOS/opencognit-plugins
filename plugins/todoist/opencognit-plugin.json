@@ -1,0 +1,89 @@
+{
+  "id": "todoist",
+  "name": "Todoist",
+  "version": "1.0.0",
+  "description": "Brings your open Todoist tasks onto the board; optionally closes them there when done.",
+  "author": "OpenCognit",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/todoist",
+  "main": "plugin.js",
+  "permissions": {
+    "tasks": "write",
+    "net": [
+      "api.todoist.com"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "task.done"
+    ],
+    "settings": [
+      {
+        "key": "token",
+        "label": "API token",
+        "type": "secret",
+        "description": "Todoist → Settings → Integrations → Developer"
+      },
+      {
+        "key": "project",
+        "label": "Project ID (optional)",
+        "type": "text",
+        "description": "empty = all projects"
+      },
+      {
+        "key": "label",
+        "label": "Only with label (optional)",
+        "type": "text",
+        "placeholder": "agent"
+      },
+      {
+        "key": "syncDone",
+        "label": "Close it there when the task is done",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "workspace",
+        "label": "Workspace",
+        "type": "text",
+        "description": "Name of the OpenCognit workspace for the tasks; empty = first one"
+      },
+      {
+        "key": "every",
+        "label": "Check every … minutes",
+        "type": "number",
+        "default": 0,
+        "description": "0 = only on command"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Todoist",
+      "description": "Holt offene Todoist-Aufgaben ins Board; schließt sie dort auf Wunsch ab, wenn sie erledigt sind.",
+      "settings": {
+        "token": {
+          "label": "API-Token",
+          "description": "Todoist → Einstellungen → Integrationen → Entwickler"
+        },
+        "project": {
+          "label": "Projekt-ID (optional)",
+          "description": "leer = alle Projekte"
+        },
+        "label": {
+          "label": "Nur mit Label (optional)"
+        },
+        "syncDone": {
+          "label": "Dort abschließen, wenn die Aufgabe erledigt ist"
+        },
+        "workspace": {
+          "label": "Workspace",
+          "description": "Name des OpenCognit-Workspace für die Aufgaben; leer = der erste"
+        },
+        "every": {
+          "label": "Alle … Minuten prüfen",
+          "description": "0 = nur per Befehl"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "google-chat",
+  "version": "1.0.0",
+  "author": "OpenCognit",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/google-chat",
+  "main": "plugin.js",
+  "name": "Google Chat",
+  "description": "Posts to a Google Chat space when an agent is done or asks something.",
+  "permissions": {
+    "sessions": "read",
+    "net": [
+      "chat.googleapis.com"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "session.done",
+      "session.question"
+    ],
+    "settings": [
+      {
+        "key": "url",
+        "label": "Webhook address",
+        "type": "secret",
+        "placeholder": "https://chat.googleapis.com/v1/spaces/…",
+        "description": "Space → Apps & integrations → Webhooks"
+      },
+      {
+        "key": "onDone",
+        "label": "When an agent is done",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "onQuestion",
+        "label": "When an agent asks something",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Google Chat",
+      "description": "Schickt eine Nachricht in einen Google-Chat-Bereich, wenn ein Agent fertig ist oder etwas fragt.",
+      "settings": {
+        "url": {
+          "label": "Webhook-Adresse",
+          "description": "Bereich → Apps und Integrationen → Webhooks"
+        },
+        "onDone": {
+          "label": "Wenn ein Agent fertig ist"
+        },
+        "onQuestion": {
+          "label": "Wenn ein Agent etwas fragt"
+        }
+      }
+    }
+  }
+}

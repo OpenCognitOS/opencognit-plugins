@@ -96,6 +96,7 @@ await opencognit.notify('Title', 'optional text\nwith line breaks')
 const lang = await opencognit.locale()                 // 'de' | 'en'
 const settings = await opencognit.settings.get()       // all fields, secrets included
 const token = await opencognit.settings.get('token')   // one field
+await opencognit.clipboard.write(text)                 // only within 10 s after the user ran one of your commands
 await opencognit.log('shows up under Details')
 await opencognit.storage.set('key', { any: 'json' })   // max. 256 KB per plugin
 const value = await opencognit.storage.get('key')

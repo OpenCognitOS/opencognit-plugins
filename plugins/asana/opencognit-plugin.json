@@ -1,0 +1,80 @@
+{
+  "id": "asana",
+  "name": "Asana",
+  "version": "1.0.0",
+  "description": "Brings your open Asana tasks onto the board; optionally completes them there when done.",
+  "author": "OpenCognit",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/asana",
+  "main": "plugin.js",
+  "permissions": {
+    "tasks": "write",
+    "net": [
+      "app.asana.com"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "task.done"
+    ],
+    "settings": [
+      {
+        "key": "token",
+        "label": "Personal access token",
+        "type": "secret",
+        "description": "Asana → My settings → Apps → Developer apps"
+      },
+      {
+        "key": "asanaWorkspace",
+        "label": "Asana workspace ID (optional)",
+        "type": "text",
+        "description": "empty = your first Asana workspace"
+      },
+      {
+        "key": "syncDone",
+        "label": "Close it there when the task is done",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "workspace",
+        "label": "Workspace",
+        "type": "text",
+        "description": "Name of the OpenCognit workspace for the tasks; empty = first one"
+      },
+      {
+        "key": "every",
+        "label": "Check every … minutes",
+        "type": "number",
+        "default": 0,
+        "description": "0 = only on command"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Asana",
+      "description": "Holt deine offenen Asana-Aufgaben ins Board; hakt sie dort auf Wunsch ab, wenn sie erledigt sind.",
+      "settings": {
+        "token": {
+          "label": "Persönlicher Zugriffstoken",
+          "description": "Asana → Meine Einstellungen → Apps → Entwickler-Apps"
+        },
+        "asanaWorkspace": {
+          "label": "Asana-Workspace-ID (optional)",
+          "description": "leer = dein erster Asana-Workspace"
+        },
+        "syncDone": {
+          "label": "Dort abschließen, wenn die Aufgabe erledigt ist"
+        },
+        "workspace": {
+          "label": "Workspace",
+          "description": "Name des OpenCognit-Workspace für die Aufgaben; leer = der erste"
+        },
+        "every": {
+          "label": "Alle … Minuten prüfen",
+          "description": "0 = nur per Befehl"
+        }
+      }
+    }
+  }
+}

@@ -9,5 +9,15 @@ One folder per plugin. Each is listed in the catalog with a fixed commit.
 | [telegram](telegram) | Agent status on Telegram, answer from your phone | messages agents; api.telegram.org |
 | [pomodoro](pomodoro) | Focus timer with notifications | none |
 | [sentry-issues](sentry-issues) | Unresolved Sentry issues as tasks on the board | creates tasks; sentry.io |
+| [todoist](todoist) | Open Todoist tasks onto the board; optionally closes them there | creates tasks; api.todoist.com |
+| [trello](trello) | Open Trello cards assigned to you onto the board | creates tasks; api.trello.com |
+| [asana](asana) | Open Asana tasks onto the board; optionally completes them there | creates tasks; app.asana.com |
+| [gitlab-issues](gitlab-issues) | Open gitlab.com issues assigned to you; optionally closes them | creates tasks; gitlab.com |
+| [clickup](clickup) | Open ClickUp tasks assigned to you onto the board | creates tasks; api.clickup.com |
+| [notion-tasks](notion-tasks) | Open entries of a Notion database; optionally marks them done | creates tasks; api.notion.com |
+| [pushover](pushover) | Push to your phone when an agent is done or asks | sees agents; api.pushover.net |
+| [google-chat](google-chat) | Google Chat message when an agent is done or asks | sees agents; chat.googleapis.com |
+| [standup](standup) | Standup text from the board, to the clipboard | reads tasks |
+| [weekly-report](weekly-report) | Weekly report per workspace, to the clipboard | reads tasks |
 
 Ported plugins keep the original license as `LICENSE-ORIGINAL` and name the original author in their README.

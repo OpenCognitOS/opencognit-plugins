@@ -15,6 +15,8 @@ declare const opencognit: {
   on(event: 'task.done', handler: (e: OcTaskEvent) => void): () => void
   on(event: 'settings.changed', handler: () => void): () => void
   locale(): Promise<'de' | 'en'>
+  // only within 10 s after the user ran one of your commands
+  clipboard: { write(text: string): Promise<true> }
   settings: { get(): Promise<Record<string, OcSettingValue>>; get(key: string): Promise<OcSettingValue> }
   commands: { register(id: string, title: string, run: () => unknown): Promise<true> }
   notify(title: string, body?: string): Promise<true>

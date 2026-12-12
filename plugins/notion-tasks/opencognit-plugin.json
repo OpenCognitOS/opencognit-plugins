@@ -1,0 +1,100 @@
+{
+  "id": "notion-tasks",
+  "name": "Notion tasks",
+  "version": "1.0.0",
+  "description": "Brings open entries of a Notion database onto the board; optionally marks them done there.",
+  "author": "OpenCognit",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/notion-tasks",
+  "main": "plugin.js",
+  "permissions": {
+    "tasks": "write",
+    "net": [
+      "api.notion.com"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "task.done"
+    ],
+    "settings": [
+      {
+        "key": "token",
+        "label": "Integration token",
+        "type": "secret",
+        "description": "notion.so/my-integrations; share the database with the integration"
+      },
+      {
+        "key": "database",
+        "label": "Database ID",
+        "type": "text",
+        "description": "From the database link: notion.so/…/<ID>?v=…"
+      },
+      {
+        "key": "doneProperty",
+        "label": "Status or checkbox column",
+        "type": "text",
+        "default": "Status"
+      },
+      {
+        "key": "doneValue",
+        "label": "Value that means done",
+        "type": "text",
+        "default": "Done",
+        "description": "Ignored for checkbox columns"
+      },
+      {
+        "key": "syncDone",
+        "label": "Close it there when the task is done",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "workspace",
+        "label": "Workspace",
+        "type": "text",
+        "description": "Name of the OpenCognit workspace for the tasks; empty = first one"
+      },
+      {
+        "key": "every",
+        "label": "Check every … minutes",
+        "type": "number",
+        "default": 0,
+        "description": "0 = only on command"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Notion-Aufgaben",
+      "description": "Holt offene Einträge einer Notion-Datenbank ins Board; setzt sie dort auf Wunsch auf erledigt.",
+      "settings": {
+        "token": {
+          "label": "Integrations-Token",
+          "description": "notion.so/my-integrations; Datenbank mit der Integration teilen"
+        },
+        "database": {
+          "label": "Datenbank-ID",
+          "description": "Aus dem Link: notion.so/…/<ID>?v=…"
+        },
+        "doneProperty": {
+          "label": "Status- oder Checkbox-Spalte"
+        },
+        "doneValue": {
+          "label": "Wert für erledigt",
+          "description": "Bei Checkbox-Spalten egal"
+        },
+        "syncDone": {
+          "label": "Dort abschließen, wenn die Aufgabe erledigt ist"
+        },
+        "workspace": {
+          "label": "Workspace",
+          "description": "Name des OpenCognit-Workspace für die Aufgaben; leer = der erste"
+        },
+        "every": {
+          "label": "Alle … Minuten prüfen",
+          "description": "0 = nur per Befehl"
+        }
+      }
+    }
+  }
+}

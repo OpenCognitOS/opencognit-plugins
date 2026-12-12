@@ -1,0 +1,56 @@
+{
+  "id": "standup",
+  "version": "1.0.0",
+  "author": "OpenCognit",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/standup",
+  "main": "plugin.js",
+  "name": "Standup",
+  "description": "Standup text from the board: done since the last workday, in progress, next. Copied to the clipboard.",
+  "permissions": {
+    "tasks": "read"
+  },
+  "contributes": {
+    "settings": [
+      {
+        "key": "next",
+        "label": "Items under “next”",
+        "type": "number",
+        "default": 3
+      },
+      {
+        "key": "format",
+        "label": "Format",
+        "type": "select",
+        "default": "plain",
+        "options": [
+          {
+            "value": "plain",
+            "label": "plain text"
+          },
+          {
+            "value": "markdown",
+            "label": "Markdown"
+          },
+          {
+            "value": "slack",
+            "label": "Slack"
+          }
+        ]
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Standup",
+      "description": "Standup-Text aus dem Board: seit dem letzten Arbeitstag erledigt, in Arbeit, als Nächstes. Landet in der Zwischenablage.",
+      "settings": {
+        "next": {
+          "label": "Einträge unter „als Nächstes“"
+        },
+        "format": {
+          "label": "Format"
+        }
+      }
+    }
+  }
+}

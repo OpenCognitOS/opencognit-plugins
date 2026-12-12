@@ -1,0 +1,71 @@
+{
+  "id": "clickup",
+  "name": "ClickUp",
+  "version": "1.0.0",
+  "description": "Brings the open ClickUp tasks assigned to you onto the board.",
+  "author": "OpenCognit",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/clickup",
+  "main": "plugin.js",
+  "permissions": {
+    "tasks": "write",
+    "net": [
+      "api.clickup.com"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "task.done"
+    ],
+    "settings": [
+      {
+        "key": "token",
+        "label": "Personal API token",
+        "type": "secret",
+        "description": "ClickUp → Settings → Apps → API token (pk_…)"
+      },
+      {
+        "key": "team",
+        "label": "ClickUp workspace ID (optional)",
+        "type": "text",
+        "description": "empty = your first ClickUp workspace"
+      },
+      {
+        "key": "workspace",
+        "label": "Workspace",
+        "type": "text",
+        "description": "Name of the OpenCognit workspace for the tasks; empty = first one"
+      },
+      {
+        "key": "every",
+        "label": "Check every … minutes",
+        "type": "number",
+        "default": 0,
+        "description": "0 = only on command"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "ClickUp",
+      "description": "Holt dir zugewiesene, offene ClickUp-Aufgaben ins Board.",
+      "settings": {
+        "token": {
+          "label": "Persönlicher API-Token",
+          "description": "ClickUp → Einstellungen → Apps → API-Token (pk_…)"
+        },
+        "team": {
+          "label": "ClickUp-Workspace-ID (optional)",
+          "description": "leer = dein erster ClickUp-Workspace"
+        },
+        "workspace": {
+          "label": "Workspace",
+          "description": "Name des OpenCognit-Workspace für die Aufgaben; leer = der erste"
+        },
+        "every": {
+          "label": "Alle … Minuten prüfen",
+          "description": "0 = nur per Befehl"
+        }
+      }
+    }
+  }
+}
