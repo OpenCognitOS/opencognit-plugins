@@ -1,0 +1,66 @@
+{
+  "id": "pomodoro",
+  "name": "Pomodoro",
+  "version": "1.0.0",
+  "description": "Focus timer: work, short break, long break, with a notification at every switch.",
+  "author": "OpenCognit",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/pomodoro",
+  "main": "plugin.js",
+  "contributes": {
+    "settings": [
+      {
+        "key": "workMinutes",
+        "label": "Focus (minutes)",
+        "type": "number",
+        "default": 25
+      },
+      {
+        "key": "breakMinutes",
+        "label": "Short break (minutes)",
+        "type": "number",
+        "default": 5
+      },
+      {
+        "key": "longBreakMinutes",
+        "label": "Long break (minutes)",
+        "type": "number",
+        "default": 15
+      },
+      {
+        "key": "longBreakEvery",
+        "label": "Long break after … focus rounds",
+        "type": "number",
+        "default": 4
+      },
+      {
+        "key": "autoStart",
+        "label": "Start the next phase on its own",
+        "type": "boolean",
+        "default": false
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Pomodoro",
+      "description": "Fokus-Timer: arbeiten, kurze Pause, lange Pause, mit Meldung bei jedem Wechsel.",
+      "settings": {
+        "workMinutes": {
+          "label": "Fokus (Minuten)"
+        },
+        "breakMinutes": {
+          "label": "Kurze Pause (Minuten)"
+        },
+        "longBreakMinutes": {
+          "label": "Lange Pause (Minuten)"
+        },
+        "longBreakEvery": {
+          "label": "Lange Pause nach … Fokus-Runden"
+        },
+        "autoStart": {
+          "label": "Nächste Phase von selbst starten"
+        }
+      }
+    }
+  }
+}

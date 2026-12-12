@@ -1,0 +1,71 @@
+{
+  "id": "telegram",
+  "name": "Telegram",
+  "version": "1.0.0",
+  "description": "Your agents on Telegram: get told when one is done or asks, answer from your phone.",
+  "author": "OpenCognit",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/telegram",
+  "main": "plugin.js",
+  "permissions": {
+    "sessions": "write",
+    "net": [
+      "api.telegram.org"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "session.done",
+      "session.question"
+    ],
+    "settings": [
+      {
+        "key": "token",
+        "label": "Bot token",
+        "type": "secret",
+        "placeholder": "123456:ABC…",
+        "description": "From @BotFather in Telegram"
+      },
+      {
+        "key": "allowed",
+        "label": "Allowed Telegram user IDs",
+        "type": "text",
+        "placeholder": "123456789",
+        "description": "Comma-separated. Write /start to your bot: it tells you your ID."
+      },
+      {
+        "key": "onDone",
+        "label": "Message when an agent is done",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "onQuestion",
+        "label": "Message when an agent asks something",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Telegram",
+      "description": "Deine Agenten auf Telegram: Meldung, wenn einer fertig ist oder fragt, Antwort vom Handy.",
+      "settings": {
+        "token": {
+          "label": "Bot-Token",
+          "description": "Von @BotFather in Telegram"
+        },
+        "allowed": {
+          "label": "Erlaubte Telegram-IDs",
+          "description": "Mit Komma getrennt. Schreib /start an deinen Bot: Er nennt dir deine ID."
+        },
+        "onDone": {
+          "label": "Nachricht, wenn ein Agent fertig ist"
+        },
+        "onQuestion": {
+          "label": "Nachricht, wenn ein Agent etwas fragt"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "sentry-issues",
+  "name": "Sentry issues",
+  "version": "1.0.0",
+  "description": "Brings unresolved Sentry issues onto the board as tasks, so an agent can pick them up.",
+  "author": "OpenCognit",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/sentry-issues",
+  "main": "plugin.js",
+  "permissions": {
+    "tasks": "write",
+    "net": [
+      "sentry.io",
+      "de.sentry.io",
+      "us.sentry.io"
+    ]
+  },
+  "contributes": {
+    "settings": [
+      {
+        "key": "region",
+        "label": "Sentry region",
+        "type": "select",
+        "default": "https://sentry.io",
+        "options": [
+          {
+            "value": "https://sentry.io",
+            "label": "sentry.io"
+          },
+          {
+            "value": "https://de.sentry.io",
+            "label": "de.sentry.io (EU)"
+          },
+          {
+            "value": "https://us.sentry.io",
+            "label": "us.sentry.io (US)"
+          }
+        ]
+      },
+      {
+        "key": "organization",
+        "label": "Organization slug",
+        "type": "text",
+        "placeholder": "acme",
+        "description": "From the Sentry address: sentry.io/organizations/<slug>/"
+      },
+      {
+        "key": "token",
+        "label": "Auth token",
+        "type": "secret",
+        "description": "User or internal integration token with event:read"
+      },
+      {
+        "key": "query",
+        "label": "Search",
+        "type": "text",
+        "default": "is:unresolved"
+      },
+      {
+        "key": "project",
+        "label": "Project ID (optional)",
+        "type": "text",
+        "placeholder": "4504…",
+        "description": "Numeric project ID; empty = all projects"
+      },
+      {
+        "key": "workspace",
+        "label": "Workspace",
+        "type": "text",
+        "description": "Name of the OpenCognit workspace for the tasks; empty = first one"
+      },
+      {
+        "key": "every",
+        "label": "Check every … minutes",
+        "type": "number",
+        "default": 0,
+        "description": "0 = only on command"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Sentry-Issues",
+      "description": "Holt offene Sentry-Issues als Aufgaben ins Board, damit ein Agent sie übernehmen kann.",
+      "settings": {
+        "region": {
+          "label": "Sentry-Region"
+        },
+        "organization": {
+          "label": "Organisation (Slug)",
+          "description": "Aus der Sentry-Adresse: sentry.io/organizations/<slug>/"
+        },
+        "token": {
+          "label": "Auth-Token",
+          "description": "Benutzer- oder Integrations-Token mit event:read"
+        },
+        "query": {
+          "label": "Suche"
+        },
+        "project": {
+          "label": "Projekt-ID (optional)",
+          "description": "Zahl aus Sentry; leer = alle Projekte"
+        },
+        "workspace": {
+          "label": "Workspace",
+          "description": "Name des OpenCognit-Workspace für die Aufgaben; leer = der erste"
+        },
+        "every": {
+          "label": "Alle … Minuten prüfen",
+          "description": "0 = nur per Befehl"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "daily-report",
+  "name": "Daily report",
+  "version": "1.0.0",
+  "description": "What was finished on the board today and what is still open, as a command or every evening.",
+  "author": "OpenCognit",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/daily-report",
+  "main": "plugin.js",
+  "permissions": {
+    "tasks": "read"
+  },
+  "contributes": {
+    "settings": [
+      {
+        "key": "at",
+        "label": "Report every day at",
+        "type": "text",
+        "placeholder": "18:00",
+        "description": "HH:MM, empty = only on command"
+      },
+      {
+        "key": "list",
+        "label": "Items listed per group",
+        "type": "number",
+        "default": 5
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Tagesbericht",
+      "description": "Was heute im Board erledigt wurde und was offen ist, per Befehl oder jeden Abend.",
+      "settings": {
+        "at": {
+          "label": "Jeden Tag um",
+          "description": "HH:MM, leer = nur per Befehl"
+        },
+        "list": {
+          "label": "Einträge je Gruppe"
+        }
+      }
+    }
+  }
+}

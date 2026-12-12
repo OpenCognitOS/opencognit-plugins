@@ -36,6 +36,36 @@ my-plugin/
 | `main` | relative path to a `.js` file inside the folder |
 | `contributes.events` | events the plugin wants (see below) |
 | `permissions` | see below; unknown permissions make the manifest invalid |
+| `contributes.settings` | form fields under Details → Settings (see below), max. 20 |
+| `locales` | translations of name, description and setting texts, e.g. `"de"` |
+
+## Settings
+
+```json
+"contributes": {
+  "settings": [
+    { "key": "token", "label": "API token", "type": "secret" },
+    { "key": "every", "label": "Check every … minutes", "type": "number", "default": 10 },
+    { "key": "region", "label": "Region", "type": "select", "options": ["eu", "us"], "default": "eu" },
+    { "key": "loud", "label": "Notify me", "type": "boolean", "default": true, "description": "shown under the field" }
+  ]
+}
+```
+
+Types: `text`, `secret`, `number`, `boolean`, `select`. `secret` values are stored in the system keyring and are
+never shown again in the app; they have no default. Read them with `opencognit.settings.get()`; when the user
+saves, the plugin gets the event `settings.changed`.
+
+## Translations
+
+```json
+"locales": {
+  "de": { "name": "Asana im Board", "description": "…", "settings": { "token": { "label": "API-Token" } } }
+}
+```
+
+The app shows the texts in its language and falls back to the main ones. For texts your code produces
+(notifications, command titles), use `await opencognit.locale()` (`"de"` or `"en"`).
 
 ## Permissions
 
@@ -62,7 +92,10 @@ await opencognit.commands.register('report', 'Write daily report', async () => {
 opencognit.on('session.done', (e) => { /* { sessionId, label, workspaceId } */ })
 
 // Small things without permissions
-await opencognit.notify('Title', 'optional text')
+await opencognit.notify('Title', 'optional text\nwith line breaks')
+const lang = await opencognit.locale()                 // 'de' | 'en'
+const settings = await opencognit.settings.get()       // all fields, secrets included
+const token = await opencognit.settings.get('token')   // one field
 await opencognit.log('shows up under Details')
 await opencognit.storage.set('key', { any: 'json' })   // max. 256 KB per plugin
 const value = await opencognit.storage.get('key')
@@ -90,6 +123,10 @@ follow redirects, sends no cookies and returns at most 2 MB.
 | `session.done` | `sessions` | `{ sessionId, label, workspaceId }` |
 | `session.question` | `sessions` | `{ sessionId, label, workspaceId, question }` |
 | `task.done` | `tasks` | `{ id, workspaceId, title }` |
+| `settings.changed` | – | `{}` |
+| `command` | – | handled for you by `commands.register` |
+
+Tasks from `tasks.list` carry `createdAt` and `updatedAt` (milliseconds).
 
 ## Limits
 
@@ -100,4 +137,4 @@ follow redirects, sends no cookies and returns at most 2 MB.
 
 ## Coming next
 
-Panels (your own view in the sidebar), settings per plugin, task sources and tools for agents.
+Panels (your own view in the sidebar), task sources and tools for agents.

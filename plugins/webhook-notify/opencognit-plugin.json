@@ -1,0 +1,63 @@
+{
+  "id": "webhook-notify",
+  "name": "Webhook notify",
+  "version": "1.0.0",
+  "description": "Posts to Slack, Discord or ntfy when an agent is done or asks something.",
+  "author": "OpenCognit",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/webhook-notify",
+  "main": "plugin.js",
+  "permissions": {
+    "sessions": "read",
+    "net": [
+      "hooks.slack.com",
+      "discord.com",
+      "discordapp.com",
+      "ntfy.sh"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "session.done",
+      "session.question"
+    ],
+    "settings": [
+      {
+        "key": "url",
+        "label": "Webhook address",
+        "type": "secret",
+        "placeholder": "https://hooks.slack.com/services/…",
+        "description": "Slack or Discord webhook, or https://ntfy.sh/<topic>"
+      },
+      {
+        "key": "onDone",
+        "label": "When an agent is done",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "onQuestion",
+        "label": "When an agent asks something",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Webhook-Meldung",
+      "description": "Schickt eine Nachricht an Slack, Discord oder ntfy, wenn ein Agent fertig ist oder etwas fragt.",
+      "settings": {
+        "url": {
+          "label": "Webhook-Adresse",
+          "description": "Slack- oder Discord-Webhook oder https://ntfy.sh/<Thema>"
+        },
+        "onDone": {
+          "label": "Wenn ein Agent fertig ist"
+        },
+        "onQuestion": {
+          "label": "Wenn ein Agent etwas fragt"
+        }
+      }
+    }
+  }
+}

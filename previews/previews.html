@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Preview images for the catalog (1600×1000). Rendered by render.cjs: previews.html?id=<plugin>&lang=<de|en>.
+     Neutral dark base so the images fit every app style; accent = the service's own color. -->
+<style>
+  @font-face { font-family: 'Inter'; src: url('fonts/inter.woff2') format('woff2'); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0b0c0f; --panel: #15171c; --panel-2: #1b1e24; --line: #272b33; --text: #e9eaee; --muted: #8d929c; --faint: #5d626c;
+    --ok: #3fb950; --accent: #c9ccd3; --r: 6px;
+  }
+  html, body { width: 1600px; height: 1000px; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  .stage { position: relative; width: 1600px; height: 1000px; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 70px; }
+  .stage::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(#ffffff10 1.2px, transparent 1.4px); background-size: 28px 28px; mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%); }
+  .stage::after { content: ''; position: absolute; width: 1100px; height: 800px; left: 50%; top: 50%; transform: translate(-50%, -50%); background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%); pointer-events: none; }
+  .stage > * { position: relative; z-index: 1; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 30px 80px #0009; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .muted { color: var(--muted); }
+
+  /* Telegram */
+  .term { width: 640px; padding: 0; overflow: hidden; }
+  .term-head { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--line); font-size: 20px; font-weight: 600; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .term-body { padding: 24px 26px; font-size: 21px; line-height: 1.7; color: #c8cbd2; }
+  .term-body .in { color: var(--text); background: color-mix(in srgb, var(--accent) 14%, transparent); border-left: 3px solid var(--accent); padding: 6px 12px; margin: 8px 0; }
+  .phone { width: 430px; height: 840px; border-radius: 22px; padding: 14px; background: #08090b; border: 1px solid #2b2f37; box-shadow: 0 40px 100px #000b; }
+  .screen { height: 100%; border-radius: 12px; overflow: hidden; background: #0f1419; display: flex; flex-direction: column; }
+  .tg-head { background: #17212b; padding: 22px 20px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #0b1016; }
+  .avatar { width: 46px; height: 46px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 20px; color: #fff; }
+  .tg-name { font-size: 20px; font-weight: 600; } .tg-sub { font-size: 15px; color: #6c8193; }
+  .chat { flex: 1; padding: 20px 16px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }
+  .msg { max-width: 82%; padding: 12px 15px; border-radius: 12px; font-size: 18px; line-height: 1.4; background: #182533; }
+  .msg.me { align-self: flex-end; background: #2b5278; }
+  .tgwin { width: 760px; overflow: hidden; background: #0f1419; border-color: #22303d; }
+  .tgwin .chat { padding: 22px 20px 26px; gap: 14px; }
+  .tgwin .msg { font-size: 22px; padding: 13px 17px; }
+  .msg small { display: block; margin-top: 6px; font-size: 13px; color: #7d93a8; text-align: right; }
+  .msg .quote { border-left: 3px solid var(--accent); padding-left: 9px; margin-bottom: 7px; font-size: 15px; color: #9fc6e8; }
+
+  /* Tagesbericht */
+  .board { position: absolute; inset: 0; display: flex; gap: 26px; padding: 110px 150px; opacity: .28; filter: blur(1.5px); z-index: 0; }
+  .col { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+  .col b { font-size: 18px; color: var(--muted); }
+  .ghost { height: 86px; border-radius: var(--r); background: var(--panel); border: 1px solid var(--line); }
+  .toast { width: 700px; padding: 30px 36px; }
+  .toast h2 { font-size: 34px; font-weight: 650; display: flex; align-items: center; gap: 16px; margin-bottom: 26px; letter-spacing: -0.01em; }
+  .toast h2 .ic { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--muted); display: grid; place-items: center; font-size: 22px; color: var(--muted); }
+  .group { font-size: 17px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); margin: 18px 0 10px; }
+  .row { display: flex; align-items: center; gap: 14px; font-size: 24px; padding: 9px 0; }
+  .chk { width: 26px; height: 26px; border-radius: 50%; background: var(--ok); color: #06210d; display: grid; place-items: center; font-size: 16px; font-weight: 800; flex: none; }
+  .open { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--faint); flex: none; }
+  .ws { margin-left: auto; font-size: 18px; color: var(--faint); }
+
+  /* Pomodoro */
+  .pomo { display: flex; flex-direction: column; align-items: center; gap: 34px; }
+  .ring { width: 470px; height: 470px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--accent) 0 74%, #23262d 74% 100%); position: relative; }
+  .ring::before { content: ''; position: absolute; inset: 16px; border-radius: 50%; background: var(--bg); }
+  .ring > div { position: relative; text-align: center; }
+  .time { font-size: 120px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .phase { font-size: 30px; color: var(--muted); margin-top: 4px; }
+  .rounds { display: flex; gap: 14px; }
+  .rounds i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--faint); }
+  .rounds i.on { background: var(--accent); border-color: var(--accent); }
+  .btns { display: flex; gap: 14px; }
+  .btn { padding: 14px 26px; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel); font-size: 22px; font-weight: 600; }
+  .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .note { position: absolute !important; right: 90px; top: 90px; width: 440px; padding: 22px 24px; }
+  .note b { font-size: 22px; display: block; margin-bottom: 6px; } .note span { font-size: 18px; color: var(--muted); }
+
+  /* Sentry */
+  .issues { width: 560px; overflow: hidden; }
+  .s-head { padding: 20px 24px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); font-size: 21px; font-weight: 600; }
+  .s-head .tag { margin-left: auto; font-size: 16px; font-weight: 500; color: var(--muted); }
+  .issue { display: flex; gap: 16px; padding: 20px 24px; border-bottom: 1px solid var(--line); align-items: flex-start; }
+  .issue:last-child { border-bottom: 0; }
+  .lvl { width: 4px; align-self: stretch; border-radius: 2px; background: #e5534b; } .lvl.w { background: #d29922; }
+  .issue .t { font-size: 20px; font-weight: 600; } .issue .c { font-size: 16px; color: var(--muted); margin-top: 5px; }
+  .issue .n { margin-left: auto; text-align: right; font-size: 18px; font-variant-numeric: tabular-nums; } .issue .n small { display: block; font-size: 14px; color: var(--faint); }
+  .arrow { font-size: 54px; color: var(--accent); }
+  .column { width: 400px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .column h3 { font-size: 19px; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; }
+  .card { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; }
+  .card .t { font-size: 19px; font-weight: 600; line-height: 1.35; } .card .c { font-size: 15px; color: var(--muted); margin-top: 8px; }
+  .card.new { border-color: color-mix(in srgb, var(--accent) 70%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+
+  /* Webhook */
+  .hooks { display: flex; flex-direction: column; gap: 16px; width: 760px; }
+  .hooks .hook:nth-child(2) { margin-left: 60px; } .hooks .hook:nth-child(3) { margin-left: 120px; }
+  .hook { width: 640px; padding: 18px 22px; display: flex; align-items: center; gap: 18px; }
+  .hook .svc { display: flex; align-items: center; gap: 9px; font-size: 18px; color: var(--muted); width: 108px; flex: none; }
+  .hook .svc i { width: 12px; height: 12px; border-radius: 3px; }
+  .hook .who { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .hook .av { width: 44px; height: 44px; border-radius: var(--r); background: #2a2e36; display: grid; place-items: center; font-weight: 700; font-size: 19px; }
+  .hook .nm { font-size: 20px; font-weight: 700; } .hook .tm { font-size: 15px; color: var(--faint); }
+  .hook .tx { font-size: 23px; line-height: 1.4; }
+  .slack { left: 0; top: 30px; } .discord { left: 300px; top: 270px; background: #232428; } .ntfy { left: 600px; top: 500px; width: 560px; }
+  .ntfy .tx { padding-left: 0; }
+  .badge { font-size: 13px; background: #5865f2; color: #fff; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<script>
+const q = new URLSearchParams(location.search)
+const id = q.get('id') || 'telegram'
+const de = q.get('lang') === 'de'
+const L = (d, e) => (de ? d : e)
+const S = document.getElementById('stage')
+const set = (accent, html, zoom = 1) => { document.documentElement.style.setProperty('--accent', accent); S.innerHTML = html; for (const el of S.children) if (!el.classList.contains('board')) el.style.zoom = zoom }
+
+const scenes = {
+  telegram: () => set('#2aabee', `
+    <div class="panel tgwin">
+      <div class="tg-head"><div class="avatar">OC</div><div><div class="tg-name">OpenCognit</div><div class="tg-sub">Telegram · bot</div></div></div>
+      <div class="chat">
+        <div class="msg">✅ Claude · Login ${L('ist fertig', 'is done')}</div>
+        <div class="msg">❓ Codex · API ${L('fragt', 'asks')}: REST ${L('oder', 'or')} GraphQL?</div>
+        <div class="msg me"><div class="quote">Codex · API</div>${L('REST bitte', 'REST please')}</div>
+      </div>
+    </div>`, 1.55),
+
+  'daily-report': () => set('#c9ccd3', `
+    <div class="board">${[L('Zu tun', 'To do'), L('In Arbeit', 'Doing'), L('Prüfen', 'Review'), L('Erledigt', 'Done')].map((c) => `<div class="col"><b>${c}</b><div class="ghost"></div><div class="ghost"></div><div class="ghost"></div></div>`).join('')}</div>
+    <div class="panel toast">
+      <h2><span class="ic">i</span>${L('Heute 2 erledigt, 1 offen', 'Today 2 done, 1 open')}</h2>
+      <div class="group">${L('Erledigt', 'Done')}</div>
+      ${[[L('Login reparieren', 'Fix login'), 'web'], [L('Tests für den Export', 'Tests for export'), 'api']].map(([t, w]) => `<div class="row"><span class="chk">✓</span>${t}<span class="ws">${w}</span></div>`).join('')}
+      <div class="group">${L('Offen', 'Open')}</div>
+      ${[[L('Doku schreiben', 'Write docs'), 'web']].map(([t, w]) => `<div class="row"><span class="open"></span>${t}<span class="ws">${w}</span></div>`).join('')}
+    </div>`, 1.5),
+
+  pomodoro: () => set('#e5534b', `
+    <div class="pomo">
+      <div class="ring"><div><div class="time">18:42</div><div class="phase">${L('Fokus', 'Focus')}</div></div></div>
+      <div class="rounds"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      <div class="btns"><span class="btn primary">${L('Pause', 'Pause')}</span><span class="btn">${L('Überspringen', 'Skip')}</span></div>
+    </div>
+`, 1.25),
+
+  'sentry-issues': () => set('#7f6df2', `
+    <div class="panel issues">
+      <div class="s-head"><span class="dot"></span>Sentry · acme<span class="tag">is:unresolved</span></div>
+      ${[['', 'TypeError: x is undefined', 'checkout.js in submitOrder', '342', '58'], ['w', 'Timeout: /api/login', 'auth.ts in verifySession', '41', '12']].map(([w, t, c, n, u]) => `<div class="issue"><span class="lvl ${w}"></span><div><div class="t">${t}</div><div class="c mono">${c}</div></div><div class="n">${n}×<small>${u} ${L('Nutzer', 'users')}</small></div></div>`).join('')}
+    </div>
+    <div class="arrow" style="margin:0 -40px">→</div>
+    <div class="panel column">
+      <h3>${L('Zu tun', 'To do')}<span>2</span></h3>
+      <div class="card new"><div class="t">[WEB-1] TypeError: x is undefined</div><div class="c">Sentry · error · 342× · 58 ${L('Nutzer', 'users')}</div></div>
+      <div class="card new"><div class="t">[WEB-2] Timeout: /api/login</div><div class="c">Sentry · warning · 41×</div></div>
+    </div>`, 1.32),
+
+  'webhook-notify': () => set('#8a8ff0', `
+    <div class="hooks">
+      <div class="panel hook"><div class="svc"><i style="background:#e01e5a"></i>Slack</div><div class="tx">✅ Claude · Login ${L('ist fertig', 'is done')}</div></div>
+      <div class="panel hook" style="background:#232428"><div class="svc"><i style="background:#5865f2"></i>Discord</div><div class="tx">❓ Codex · API ${L('fragt: REST oder GraphQL?', 'asks: REST or GraphQL?')}</div></div>
+      <div class="panel hook"><div class="svc"><i style="background:#3a9784"></i>ntfy</div><div class="tx">✅ Gemini · Tests ${L('ist fertig', 'is done')}</div></div>
+    </div>`, 1.5),
+}
+;(scenes[id] || scenes.telegram)()
+document.fonts.ready.then(() => (document.title = 'ready'))
+</script>
+</body>
+</html>

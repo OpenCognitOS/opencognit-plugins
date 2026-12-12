@@ -5,13 +5,17 @@ type OcEvent = 'session.done' | 'session.question' | 'task.done'
 
 interface OcSessionEvent { sessionId: string; label: string; workspaceId: string | null; question?: string }
 interface OcTaskEvent { id: string; workspaceId: string; title: string }
-interface OcTask { id: string; workspaceId: string; title: string; notes: string; status: 'todo' | 'doing' | 'review' | 'done' }
+interface OcTask { id: string; workspaceId: string; title: string; notes: string; status: 'todo' | 'doing' | 'review' | 'done'; createdAt: number; updatedAt: number }
+type OcSettingValue = string | number | boolean | null
 interface OcSession { id: string; label: string; workspaceId: string; cli: string; state: string | null }
 interface OcResponse { status: number; headers: Record<string, string>; body: string }
 
 declare const opencognit: {
   on(event: 'session.done' | 'session.question', handler: (e: OcSessionEvent) => void): () => void
   on(event: 'task.done', handler: (e: OcTaskEvent) => void): () => void
+  on(event: 'settings.changed', handler: () => void): () => void
+  locale(): Promise<'de' | 'en'>
+  settings: { get(): Promise<Record<string, OcSettingValue>>; get(key: string): Promise<OcSettingValue> }
   commands: { register(id: string, title: string, run: () => unknown): Promise<true> }
   notify(title: string, body?: string): Promise<true>
   log(...parts: unknown[]): Promise<true>
