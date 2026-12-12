@@ -1,0 +1,29 @@
+{
+  "id": "github-theme",
+  "name": "GitHub Theme",
+  "version": "1.0.0",
+  "description": "The colors of GitHub’s own theme (Primer), dark and light, for app, terminals and editor.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/github-theme",
+  "contributes": {
+    "themes": [
+      {
+        "id": "dark",
+        "label": "GitHub Dark",
+        "path": "themes/dark.json"
+      },
+      {
+        "id": "light",
+        "label": "GitHub Light",
+        "path": "themes/light.json"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "GitHub-Design",
+      "description": "Die Farben von GitHubs eigenem Design (Primer), dunkel und hell, für App, Terminals und Editor."
+    }
+  }
+}

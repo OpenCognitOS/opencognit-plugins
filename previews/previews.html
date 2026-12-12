@@ -118,6 +118,39 @@
   .copied { margin-left: auto; font-size: 16px; font-weight: 600; color: var(--ok); border: 1px solid color-mix(in srgb, var(--ok) 50%, transparent); border-radius: var(--r); padding: 3px 9px; }
   .doc-body { white-space: pre-wrap; padding: 20px 24px 24px; font-size: 18px; line-height: 1.55; color: #c8cbd2; }
   .doc-body b { color: var(--text); }
+
+  /* Design-Plugins: Mini-OpenCognit in den Farben des Designs; mehrere Varianten als schräge Streifen */
+  .tstage { position: absolute; inset: 0; background: #0b0c0f; }
+  .tslice { position: absolute; inset: 0; }
+  .tw { position: absolute; left: 70px; top: 50px; width: 1460px; height: 900px; display: grid; grid-template-columns: 74px 300px 1fr; overflow: hidden;
+        border-radius: 14px; border: 1px solid var(--t-border); background: var(--t-bg); color: var(--t-text); box-shadow: 0 40px 100px #000a; font-size: 24px; }
+  .tw-rail { background: var(--t-side); border-right: 1px solid var(--t-border); display: flex; flex-direction: column; align-items: center; gap: 22px; padding-top: 24px; }
+  .tw-logo { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f3dfae, #c5a059 55%, #8a6a2c); margin-bottom: 10px; }
+  .tw-rail i { width: 30px; height: 30px; border-radius: 7px; border: 3px solid var(--t-muted); opacity: .7; }
+  .tw-rail i.on { border-color: var(--t-accent); background: color-mix(in srgb, var(--t-accent) 22%, transparent); opacity: 1; }
+  .tw-side { background: var(--t-side); border-right: 1px solid var(--t-border); padding: 26px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .tw-side h4 { font-size: 26px; font-weight: 700; margin: 0 8px 14px; }
+  .tw-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 6px; font-size: 23px; color: var(--t-text); }
+  .tw-row.on { background: color-mix(in srgb, var(--t-accent) 20%, var(--t-side)); }
+  .tw-row small { margin-left: auto; color: var(--t-muted); font-size: 19px; }
+  .tw-row .d { width: 12px; height: 12px; border-radius: 50%; background: var(--t-green); flex: none; }
+  .tw-row .d.w { background: var(--t-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--t-accent) 25%, transparent); }
+  .tw-row .d.o { background: var(--t-muted); }
+  .tw-sub { padding-left: 34px; }
+  .tw-main { display: flex; flex-direction: column; min-width: 0; }
+  .tw-tabs { display: flex; gap: 6px; padding: 14px 18px 0; border-bottom: 1px solid var(--t-border); background: var(--t-side); }
+  .tw-tab { padding: 12px 20px; font-size: 21px; color: var(--t-muted); border-radius: 6px 6px 0 0; }
+  .tw-tab.on { background: var(--t-bg); color: var(--t-text); border: 1px solid var(--t-border); border-bottom-color: var(--t-bg); margin-bottom: -1px; }
+  .tw-split { flex: 1; display: grid; grid-template-columns: 1.08fr 1fr; min-height: 0; }
+  .tw-ed { padding: 26px 26px; font-size: 23px; line-height: 1.75; white-space: pre; border-right: 1px solid var(--t-border); overflow: hidden; }
+  .tw-ed .n { color: var(--t-muted); opacity: .55; display: inline-block; width: 38px; }
+  .tw-term { background: var(--t-tbg); color: var(--t-tfg); padding: 26px 26px; font-size: 23px; line-height: 1.75; white-space: pre; overflow: hidden; }
+  .tw-cur { display: inline-block; width: 13px; height: 28px; vertical-align: -5px; background: var(--t-cursor); }
+  .tw-foot { display: flex; align-items: center; gap: 16px; padding: 18px 22px; border-top: 1px solid var(--t-border); }
+  .tw-input { flex: 1; padding: 16px 20px; border-radius: 6px; border: 1px solid var(--t-border); background: var(--t-surface); color: var(--t-muted); font-size: 22px; }
+  .tw-btn { padding: 16px 28px; border-radius: 6px; background: var(--t-accent); color: var(--t-accentfg); font-weight: 700; font-size: 22px; }
+  .tstage.multi .tw { height: 830px; }
+  .tlabel { position: absolute; z-index: 3; padding: 10px 18px; border-radius: 6px; font-size: 26px; font-weight: 700; background: var(--t-surface); color: var(--t-text); border: 1px solid var(--t-border); box-shadow: 0 10px 30px #0007; }
 </style>
 </head>
 <body>
@@ -232,7 +265,84 @@ Object.assign(scenes, {
 <b>### docs</b> ${L('Erledigt (2)', 'Done (2)')}</div>
     </div>`, 1.4),
 })
-;(scenes[id] || scenes.telegram)()
+
+// Design-Plugins: Farben kommen per Query (render.cjs) aus den Design-Dateien
+function themeScene(list) {
+  const lum = (h) => { const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2] }
+  const full = (h) => (h.length === 4 ? '#' + [...h.slice(1)].map((c) => c + c).join('') : h.slice(0, 7))
+  const onAcc = (h) => { const l = lum(full(h)); return (l + 0.05) / 0.05 >= 1.05 / (l + 0.05) ? '#000000' : '#ffffff' }
+  const vars = (t) => {
+    const c = t.colors, x = t.terminal, y = t.syntax
+    const v = {
+      bg: c.background, side: c.sidebar || c.background, surface: c.surface, border: c.border || 'color-mix(in srgb, ' + c.text + ' 14%, transparent)',
+      text: c.text, muted: c.textMuted, accent: c.accent, accentfg: c.accentText || onAcc(c.accent),
+      tbg: x.background || c.background, tfg: x.foreground || c.text, cursor: x.cursor || c.accent,
+      green: x.green || c.success || c.accent, red: x.red || c.danger || c.accent, yellow: x.yellow || c.warning || c.accent, blue: x.blue || c.accent, magenta: x.magenta || c.accent, cyan: x.cyan || c.accent,
+      kw: y.keyword || x.magenta || c.accent, str: y.string || x.green || c.text, num: y.number || x.yellow || c.text, com: y.comment || c.textMuted, fn: y.function || x.blue || c.text, ty: y.type || x.cyan || c.text, prop: y.property || c.text,
+    }
+    return Object.entries(v).map(([k, val]) => `--t-${k}:${val}`).join(';')
+  }
+  const sp = (k, s) => `<span style="color:var(--t-${k})">${s}</span>`
+  const code = [
+    `${sp('kw', 'import')} { serve } ${sp('kw', 'from')} ${sp('str', "'./server'")}`,
+    ``,
+    `${sp('com', '// start the API')}`,
+    `${sp('kw', 'export async function')} ${sp('fn', 'main')}() {`,
+    `  ${sp('kw', 'const')} port: ${sp('ty', 'number')} = ${sp('num', '8080')}`,
+    `  ${sp('kw', 'await')} ${sp('fn', 'serve')}({ ${sp('prop', 'port')}, ${sp('prop', 'debug')}: ${sp('num', 'true')} })`,
+    `  ${sp('fn', 'log')}(${sp('str', '`listening on ${port}`')})`,
+    `}`,
+    ``,
+    `${sp('kw', 'type')} ${sp('ty', 'User')} = {`,
+    `  ${sp('prop', 'id')}: ${sp('ty', 'string')}`,
+    `  ${sp('prop', 'admin')}: ${sp('ty', 'boolean')}`,
+    `}`,
+  ].map((l, i) => `<span class="n">${i + 1}</span>${l}`).join('\n')
+  const term = [
+    `${sp('green', '$')} npm test`,
+    `${sp('green', '✓ 42 passed')}`,
+    `${sp('red', '✗ 1 failed')}  auth.test.ts`,
+    `${sp('yellow', '⚠ 2 warnings')}`,
+    ``,
+    `${sp('green', '$')} git status`,
+    `${sp('red', ' M')} src/app.ts`,
+    `${sp('green', ' A')} src/user.ts`,
+    `${sp('magenta', '?? ')}notes.md`,
+    ``,
+    `${sp('blue', '~/web')} ${sp('magenta', 'main')}`,
+    `${sp('cyan', '❯')} <span class="tw-cur"></span>`,
+  ].join('\n')
+  const win = (t) => `
+    <div class="tw" style="${vars(t)}">
+      <div class="tw-rail"><span class="tw-logo"></span><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      <div class="tw-side">
+        <h4>Workspaces</h4>
+        <div class="tw-row on"><span class="d w"></span>web<small>2</small></div>
+        <div class="tw-row tw-sub"><span class="d"></span>Claude</div>
+        <div class="tw-row tw-sub"><span class="d w"></span>Codex</div>
+        <div class="tw-row"><span class="d o"></span>api</div>
+        <div class="tw-row"><span class="d o"></span>docs</div>
+      </div>
+      <div class="tw-main">
+        <div class="tw-tabs"><span class="tw-tab on">app.ts</span><span class="tw-tab">README.md</span></div>
+        <div class="tw-split"><div class="tw-ed mono">${code}</div><div class="tw-term mono">${term}</div></div>
+        <div class="tw-foot"><span class="tw-input">${L('Nachricht an Codex …', 'Message Codex …')}</span><span class="tw-btn">${L('Senden', 'Send')}</span></div>
+      </div>
+    </div>`
+  const n = list.length
+  // Streifen schräg (oben links → unten rechts versetzt), damit jede Variante gleich viel Fläche bekommt
+  const k = 180
+  const slices = list.map((e, i) => {
+    const x0 = (1600 / n) * i, x1 = (1600 / n) * (i + 1)
+    const clip = n === 1 ? 'none' : `polygon(${i === 0 ? -10 : x0 + k}px 0, ${i === n - 1 ? 1610 : x1 + k}px 0, ${i === n - 1 ? 1610 : x1 - k}px 1000px, ${i === 0 ? -10 : x0 - k}px 1000px)`
+    const label = n > 1 ? `<span class="tlabel" style="${vars(e.theme)};left:${Math.max(24, x0 + (x1 - x0) / 2 - 150)}px;bottom:30px">${e.label}</span>` : ''
+    return `<div class="tslice" style="clip-path:${clip}">${win(e.theme)}</div>${label}`
+  })
+  S.innerHTML = `<div class="tstage${n > 1 ? ' multi' : ''}">${slices.join('')}</div>`
+}
+const themesQ = q.get('themes')
+if (themesQ) themeScene(JSON.parse(decodeURIComponent(escape(atob(themesQ)))))
+else (scenes[id] || scenes.telegram)()
 document.fonts.ready.then(() => (document.title = 'ready'))
 </script>
 </body>

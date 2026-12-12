@@ -1,0 +1,29 @@
+{
+  "id": "everforest-theme",
+  "name": "Everforest",
+  "version": "1.0.0",
+  "description": "Comfortable green-based colors that are easy on the eyes, dark and light.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/everforest-theme",
+  "contributes": {
+    "themes": [
+      {
+        "id": "dark",
+        "label": "Everforest Dark",
+        "path": "themes/dark.json"
+      },
+      {
+        "id": "light",
+        "label": "Everforest Light",
+        "path": "themes/light.json"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Everforest",
+      "description": "Angenehme, grün geprägte Farben, schonend für die Augen, dunkel und hell."
+    }
+  }
+}

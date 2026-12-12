@@ -1,0 +1,34 @@
+{
+  "id": "rose-pine-theme",
+  "name": "Rosé Pine",
+  "version": "1.0.0",
+  "description": "All natural pine, faux fur and a bit of soho vibes: Rosé Pine, Moon and Dawn (light).",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/rose-pine-theme",
+  "contributes": {
+    "themes": [
+      {
+        "id": "main",
+        "label": "Rosé Pine",
+        "path": "themes/main.json"
+      },
+      {
+        "id": "moon",
+        "label": "Rosé Pine Moon",
+        "path": "themes/moon.json"
+      },
+      {
+        "id": "dawn",
+        "label": "Rosé Pine Dawn",
+        "path": "themes/dawn.json"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Rosé Pine",
+      "description": "Natürliche, gedämpfte Töne: Rosé Pine, Moon und Dawn (hell)."
+    }
+  }
+}

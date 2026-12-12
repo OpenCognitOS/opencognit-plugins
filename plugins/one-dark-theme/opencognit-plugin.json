@@ -1,0 +1,29 @@
+{
+  "id": "one-dark-theme",
+  "name": "One Dark",
+  "version": "1.0.0",
+  "description": "The One Dark and One Light colors known from Atom, for app, terminals and editor.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/one-dark-theme",
+  "contributes": {
+    "themes": [
+      {
+        "id": "one-dark",
+        "label": "One Dark",
+        "path": "themes/one-dark.json"
+      },
+      {
+        "id": "one-light",
+        "label": "One Light",
+        "path": "themes/one-light.json"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "One Dark",
+      "description": "Die aus Atom bekannten Farben One Dark und One Light für App, Terminals und Editor."
+    }
+  }
+}

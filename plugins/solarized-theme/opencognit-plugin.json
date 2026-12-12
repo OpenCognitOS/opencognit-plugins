@@ -1,0 +1,29 @@
+{
+  "id": "solarized-theme",
+  "name": "Solarized",
+  "version": "1.0.0",
+  "description": "The precision colors of Solarized, dark and light, for app, terminals and editor.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/solarized-theme",
+  "contributes": {
+    "themes": [
+      {
+        "id": "dark",
+        "label": "Solarized Dark",
+        "path": "themes/dark.json"
+      },
+      {
+        "id": "light",
+        "label": "Solarized Light",
+        "path": "themes/light.json"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Solarized",
+      "description": "Die präzise abgestimmten Solarized-Farben, dunkel und hell, für App, Terminals und Editor."
+    }
+  }
+}

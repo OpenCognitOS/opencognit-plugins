@@ -22,5 +22,13 @@ One folder per plugin. Each is listed in the catalog with a fixed commit.
 | [dracula-theme](dracula-theme) | Dracula theme for app, terminals and editor | none (data only) |
 | [nord-theme](nord-theme) | Nord theme | none (data only) |
 | [catppuccin-theme](catppuccin-theme) | Catppuccin in four flavors (Latte, Frappé, Macchiato, Mocha) | none (data only) |
+| [tokyo-night-theme](tokyo-night-theme) | Tokyo Night: Night, Storm, Light | none (data only) |
+| [gruvbox-theme](gruvbox-theme) | Gruvbox dark and light | none (data only) |
+| [solarized-theme](solarized-theme) | Solarized dark and light | none (data only) |
+| [one-dark-theme](one-dark-theme) | One Dark and One Light | none (data only) |
+| [rose-pine-theme](rose-pine-theme) | Rosé Pine, Moon, Dawn | none (data only) |
+| [everforest-theme](everforest-theme) | Everforest dark and light | none (data only) |
+| [kanagawa-theme](kanagawa-theme) | Kanagawa Wave, Dragon, Lotus | none (data only) |
+| [github-theme](github-theme) | GitHub Dark and Light (Primer colors, unofficial) | none (data only) |
 
 Ported plugins keep the original license as `LICENSE-ORIGINAL` and name the original author in their README.

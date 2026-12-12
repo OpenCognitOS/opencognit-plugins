@@ -1,0 +1,34 @@
+{
+  "id": "kanagawa-theme",
+  "name": "Kanagawa",
+  "version": "1.0.0",
+  "description": "Inspired by Katsushika Hokusai’s famous painting: Wave, Dragon and Lotus (light).",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/kanagawa-theme",
+  "contributes": {
+    "themes": [
+      {
+        "id": "wave",
+        "label": "Kanagawa Wave",
+        "path": "themes/wave.json"
+      },
+      {
+        "id": "dragon",
+        "label": "Kanagawa Dragon",
+        "path": "themes/dragon.json"
+      },
+      {
+        "id": "lotus",
+        "label": "Kanagawa Lotus",
+        "path": "themes/lotus.json"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Kanagawa",
+      "description": "Inspiriert von Hokusais berühmtem Holzschnitt: Wave, Dragon und Lotus (hell)."
+    }
+  }
+}

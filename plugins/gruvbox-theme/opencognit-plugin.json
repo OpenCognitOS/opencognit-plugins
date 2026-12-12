@@ -1,0 +1,29 @@
+{
+  "id": "gruvbox-theme",
+  "name": "Gruvbox",
+  "version": "1.0.0",
+  "description": "Retro groove colors with warm contrast, dark and light, for app, terminals and editor.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/gruvbox-theme",
+  "contributes": {
+    "themes": [
+      {
+        "id": "dark",
+        "label": "Gruvbox Dark",
+        "path": "themes/dark.json"
+      },
+      {
+        "id": "light",
+        "label": "Gruvbox Light",
+        "path": "themes/light.json"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Gruvbox",
+      "description": "Retro-Farben mit warmem Kontrast, dunkel und hell, für App, Terminals und Editor."
+    }
+  }
+}

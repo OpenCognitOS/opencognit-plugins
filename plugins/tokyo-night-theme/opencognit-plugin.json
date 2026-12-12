@@ -1,0 +1,34 @@
+{
+  "id": "tokyo-night-theme",
+  "name": "Tokyo Night",
+  "version": "1.0.0",
+  "description": "Tokyo Night in three variants: Night, Storm and Light — cool blues and purples for app, terminals and editor.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/tokyo-night-theme",
+  "contributes": {
+    "themes": [
+      {
+        "id": "night",
+        "label": "Tokyo Night",
+        "path": "themes/night.json"
+      },
+      {
+        "id": "storm",
+        "label": "Tokyo Night Storm",
+        "path": "themes/storm.json"
+      },
+      {
+        "id": "light",
+        "label": "Tokyo Night Light",
+        "path": "themes/light.json"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Tokyo Night",
+      "description": "Tokyo Night in drei Varianten: Night, Storm und Light — kühles Blau und Lila für App, Terminals und Editor."
+    }
+  }
+}
