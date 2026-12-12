@@ -230,6 +230,14 @@ Object.assign(scenes, {
   asana: source('#f06a6a', 'Asana · Roadmap', [[L('Roadmap aktualisieren', 'Update roadmap'), 'Q1'], [L('Preise prüfen', 'Check pricing'), 'Q1']]),
   'gitlab-issues': source('#fc6d26', 'GitLab · web', [['[#3] ' + L('CI reparieren', 'Fix CI'), 'bug'], ['[#7] ' + L('Dark Mode', 'Dark mode'), 'feature']]),
   clickup: source('#7b68ee', 'ClickUp · Team', [[L('Onboarding bauen', 'Build onboarding'), 'in progress'], [L('API-Doku', 'API docs'), 'to do']]),
+  'jira-server': source('#2684ff', 'Jira · jira.example.com', [['[WEB-12] ' + L('Login-Sperre nach 5 Versuchen', 'Lock login after 5 tries'), L('In Arbeit', 'In progress')], ['[WEB-15] ' + L('Export als CSV', 'CSV export'), L('Offen', 'Open')]]),
+  'gitea-issues': source('#609926', 'Forgejo · git.example.com', [['[web/shop#21] ' + L('Warenkorb leert sich', 'Cart empties itself'), 'bug'], ['[web/shop#24] ' + L('Rechnungs-PDF', 'Invoice PDF'), 'feature']]),
+  mattermost: () => set('#1e325c', `
+    <div class="panel gchat">
+      <div class="s-head"><span class="dot" style="background:#1c58d9"></span>Mattermost · chat.example.com · ~dev</div>
+      <div class="gmsg"><span class="av">OC</span><div><div class="nm">OpenCognit <span class="tm">BOT · 14:02</span></div><div class="tx">✅ <b>Claude · Login</b> ${L('ist fertig', 'is done')}</div></div></div>
+      <div class="gmsg"><span class="av">OC</span><div><div class="nm">OpenCognit <span class="tm">BOT · 14:05</span></div><div class="tx">❓ <b>Codex · API</b> ${L('fragt: REST oder GraphQL?', 'asks: REST or GraphQL?')}</div></div></div>
+    </div>`, 1.45),
   'notion-tasks': source('#d9d9d6', 'Notion · Tasks', [[L('Preise prüfen', 'Check pricing'), 'In progress'], [L('Changelog schreiben', 'Write changelog'), 'Not started']]),
   pushover: () => set('#249df1', `
     <div class="push">

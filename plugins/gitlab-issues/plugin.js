@@ -40,19 +40,20 @@ async function api(url, init = {}) {
   return res.body ? JSON.parse(res.body) : null
 }
 
-const BASE = 'https://gitlab.com/api/v4'
+// eigener Server (bestätigte Adresse aus der host-Einstellung) oder gitlab.com
+const base = (s) => `${s.host || 'https://gitlab.com'}/api/v4`
 const ready = (s) => !!s.token
 const auth = (s) => ({ 'private-token': String(s.token) })
 async function fetchItems(s) {
   const q = new URLSearchParams({ scope: 'assigned_to_me', state: 'opened', per_page: '50' })
   const project = String(s.project || '').trim()
   const path = project ? `/projects/${encodeURIComponent(project)}/issues` : '/issues'
-  const list = await api(`${BASE}${path}?${q}`, { headers: auth(s) })
+  const list = await api(`${base(s)}${path}?${q}`, { headers: auth(s) })
   return (list || []).map((i) => ({ id: `${i.project_id}:${i.iid}`, title: `[${i.references?.short ?? '#' + i.iid}] ${i.title}`, notes: (i.description || '').slice(0, 2000), url: i.web_url }))
 }
 async function complete(s, id) {
   const [project, iid] = id.split(':')
-  await api(`${BASE}/projects/${encodeURIComponent(project)}/issues/${encodeURIComponent(iid)}?state_event=close`, { method: 'PUT', headers: auth(s) })
+  await api(`${base(s)}/projects/${encodeURIComponent(project)}/issues/${encodeURIComponent(iid)}?state_event=close`, { method: 'PUT', headers: auth(s) })
 }
 
 let running = false

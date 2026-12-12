@@ -1,8 +1,8 @@
 {
   "id": "gitlab-issues",
   "name": "GitLab issues",
-  "version": "1.0.0",
-  "description": "Brings the open gitlab.com issues assigned to you onto the board; optionally closes them when done.",
+  "version": "1.1.0",
+  "description": "Brings the open GitLab issues assigned to you onto the board, from gitlab.com or your own GitLab server; optionally closes them when done.",
   "author": "OpenCognit",
   "license": "MIT",
   "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/gitlab-issues",
@@ -10,7 +10,8 @@
   "permissions": {
     "tasks": "write",
     "net": [
-      "gitlab.com"
+      "gitlab.com",
+      "{setting:host}"
     ]
   },
   "contributes": {
@@ -19,10 +20,17 @@
     ],
     "settings": [
       {
+        "key": "host",
+        "label": "Own GitLab server (optional)",
+        "type": "host",
+        "placeholder": "gitlab.example.com",
+        "description": "Leave empty for gitlab.com. You confirm the address once."
+      },
+      {
         "key": "token",
         "label": "Personal access token",
         "type": "secret",
-        "description": "gitlab.com → Preferences → Access tokens; read_api, or api to close issues"
+        "description": "Preferences → Access tokens; read_api, or api to close issues"
       },
       {
         "key": "project",
@@ -54,11 +62,11 @@
   "locales": {
     "de": {
       "name": "GitLab-Issues",
-      "description": "Holt dir zugewiesene, offene Issues von gitlab.com ins Board; schließt sie auf Wunsch, wenn sie erledigt sind.",
+      "description": "Holt dir zugewiesene, offene GitLab-Issues ins Board, von gitlab.com oder deinem eigenen GitLab-Server; schließt sie auf Wunsch, wenn sie erledigt sind.",
       "settings": {
         "token": {
           "label": "Persönlicher Zugriffstoken",
-          "description": "gitlab.com → Einstellungen → Zugriffstoken; read_api, oder api zum Schließen"
+          "description": "Einstellungen → Zugriffstoken; read_api, oder api zum Schließen"
         },
         "project": {
           "label": "Nur dieses Projekt (optional)"
@@ -73,6 +81,10 @@
         "every": {
           "label": "Alle … Minuten prüfen",
           "description": "0 = nur per Befehl"
+        },
+        "host": {
+          "label": "Eigener GitLab-Server (optional)",
+          "description": "Leer lassen für gitlab.com. Die Adresse bestätigst du einmal."
         }
       }
     }

@@ -99,6 +99,23 @@ under Settings → Appearance → Style.
 - `accentText` (text on accent buttons) is optional; the app picks black or white.
 - The OpenCognit logo stays gold, and corners keep the app's radius. A theme only changes colors.
 
+## Your own server (host setting)
+
+For self-hosted services (GitLab, Jira Server, Gitea, Mattermost …) the user enters the address. Declare a
+setting of type `host` and refer to it in `net`:
+
+```json
+"permissions": { "net": ["gitlab.com", "{setting:host}"] },
+"contributes": { "settings": [{ "key": "host", "label": "Own GitLab server (optional)", "type": "host", "placeholder": "gitlab.example.com" }] }
+```
+
+- The install dialog shows it as “an address you enter yourself”. Nothing is allowed until the user enters an
+  address and confirms it in a separate prompt; clearing the field revokes it.
+- Only that one address: `https` by default; `http` and addresses on the user's network (`192.168.…`, `….local`)
+  only with a port, and then only that port. No paths, credentials, link-local or public IP addresses.
+- `opencognit.settings.get('host')` returns the confirmed origin (`https://gitlab.example.com`) or `null`.
+- At most 3 host settings per plugin. A `host` setting has no default.
+
 ## Panels
 
 A panel is your own view in the side panel. All panels share **one** tab, “Plugins”; the user picks

@@ -1,0 +1,81 @@
+{
+  "id": "jira-server",
+  "name": "Jira Server",
+  "version": "1.0.0",
+  "description": "Brings the open issues assigned to you from your own Jira Server or Data Center onto the board.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/jira-server",
+  "main": "plugin.js",
+  "permissions": {
+    "tasks": "write",
+    "net": [
+      "{setting:host}"
+    ]
+  },
+  "contributes": {
+    "settings": [
+      {
+        "key": "host",
+        "label": "Jira server",
+        "type": "host",
+        "placeholder": "jira.example.com",
+        "description": "Address of your Jira Server or Data Center. You confirm it once."
+      },
+      {
+        "key": "token",
+        "label": "Personal access token",
+        "type": "secret",
+        "description": "Jira → Profile → Personal Access Tokens"
+      },
+      {
+        "key": "jql",
+        "label": "JQL filter (optional)",
+        "type": "text",
+        "placeholder": "project = WEB AND resolution = Unresolved",
+        "description": "Empty = open issues assigned to you"
+      },
+      {
+        "key": "workspace",
+        "label": "Workspace",
+        "type": "text",
+        "description": "Name of the OpenCognit workspace for the tasks; empty = first one"
+      },
+      {
+        "key": "every",
+        "label": "Check every … minutes",
+        "type": "number",
+        "default": 0,
+        "description": "0 = only on command"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Jira Server",
+      "description": "Holt dir zugewiesene, offene Vorgänge aus deinem eigenen Jira Server oder Data Center ins Board.",
+      "settings": {
+        "host": {
+          "label": "Jira-Server",
+          "description": "Adresse deines Jira Server oder Data Center. Du bestätigst sie einmal."
+        },
+        "token": {
+          "label": "Persönlicher Zugriffstoken",
+          "description": "Jira → Profil → Persönliche Zugriffstoken"
+        },
+        "jql": {
+          "label": "JQL-Filter (optional)",
+          "description": "Leer = offene Vorgänge, die dir zugewiesen sind"
+        },
+        "workspace": {
+          "label": "Workspace",
+          "description": "Name des OpenCognit-Workspace für die Aufgaben; leer = der erste"
+        },
+        "every": {
+          "label": "Alle … Minuten prüfen",
+          "description": "0 = nur per Befehl"
+        }
+      }
+    }
+  }
+}

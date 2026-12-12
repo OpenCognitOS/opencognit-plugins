@@ -1,0 +1,83 @@
+{
+  "id": "gitea-issues",
+  "name": "Gitea issues",
+  "version": "1.0.0",
+  "description": "Brings the open issues assigned to you from Gitea, Forgejo or Codeberg onto the board; optionally closes them when done.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/gitea-issues",
+  "main": "plugin.js",
+  "permissions": {
+    "tasks": "write",
+    "net": [
+      "codeberg.org",
+      "{setting:host}"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "task.done"
+    ],
+    "settings": [
+      {
+        "key": "host",
+        "label": "Own Gitea or Forgejo server (optional)",
+        "type": "host",
+        "placeholder": "git.example.com",
+        "description": "Leave empty for codeberg.org. You confirm the address once."
+      },
+      {
+        "key": "token",
+        "label": "Access token",
+        "type": "secret",
+        "description": "Settings → Applications → Generate token; read:issue, or write:issue to close issues"
+      },
+      {
+        "key": "syncDone",
+        "label": "Close it there when the task is done",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "workspace",
+        "label": "Workspace",
+        "type": "text",
+        "description": "Name of the OpenCognit workspace for the tasks; empty = first one"
+      },
+      {
+        "key": "every",
+        "label": "Check every … minutes",
+        "type": "number",
+        "default": 0,
+        "description": "0 = only on command"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Gitea-Issues",
+      "description": "Holt dir zugewiesene, offene Issues aus Gitea, Forgejo oder Codeberg ins Board; schließt sie auf Wunsch, wenn sie erledigt sind.",
+      "settings": {
+        "host": {
+          "label": "Eigener Gitea- oder Forgejo-Server (optional)",
+          "description": "Leer lassen für codeberg.org. Die Adresse bestätigst du einmal."
+        },
+        "token": {
+          "label": "Zugriffstoken",
+          "description": "Einstellungen → Anwendungen → Token erstellen; read:issue, oder write:issue zum Schließen"
+        },
+        "syncDone": {
+          "label": "Dort abschließen, wenn die Aufgabe erledigt ist"
+        },
+        "workspace": {
+          "label": "Workspace",
+          "description": "Name des OpenCognit-Workspace für die Aufgaben; leer = der erste"
+        },
+        "every": {
+          "label": "Alle … Minuten prüfen",
+          "description": "0 = nur per Befehl"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "mattermost",
+  "name": "Mattermost",
+  "version": "1.0.0",
+  "description": "A message in your own Mattermost channel when an agent is done or asks something.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/mattermost",
+  "main": "plugin.js",
+  "permissions": { "sessions": "read", "net": ["{setting:host}"] },
+  "contributes": {
+    "events": ["session.done", "session.question"],
+    "settings": [
+      { "key": "host", "label": "Mattermost server", "type": "host", "placeholder": "chat.example.com", "description": "Address of your Mattermost server. You confirm it once." },
+      { "key": "hook", "label": "Webhook key", "type": "secret", "description": "Integrations → Incoming webhooks → the part after /hooks/" },
+      { "key": "onDone", "label": "When an agent is done", "type": "boolean", "default": true },
+      { "key": "onQuestion", "label": "When an agent asks something", "type": "boolean", "default": true }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Mattermost",
+      "description": "Eine Nachricht in deinem eigenen Mattermost-Kanal, wenn ein Agent fertig ist oder etwas fragt.",
+      "settings": {
+        "host": { "label": "Mattermost-Server", "description": "Adresse deines Mattermost-Servers. Du bestätigst sie einmal." },
+        "hook": { "label": "Webhook-Schlüssel", "description": "Integrationen → Eingehende Webhooks → der Teil nach /hooks/" },
+        "onDone": { "label": "Wenn ein Agent fertig ist" },
+        "onQuestion": { "label": "Wenn ein Agent etwas fragt" }
+      }
+    }
+  }
+}
