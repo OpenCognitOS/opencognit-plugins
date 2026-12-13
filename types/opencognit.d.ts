@@ -29,7 +29,7 @@ declare const opencognit: {
   locale(): Promise<'de' | 'en'>
   // only within 10 s after the user ran one of your commands or clicked/typed in your panel
   clipboard: { write(text: string): Promise<true> }
-  // host-Einstellung: bestätigte Adresse (z. B. https://gitlab.example.com) oder null
+  // a `host` setting returns the confirmed origin (e.g. https://gitlab.example.com) or null
   settings: { get(): Promise<Record<string, OcSettingValue>>; get(key: string): Promise<OcSettingValue> }
   commands: { register(id: string, title: string, run: () => unknown): Promise<true> }
   notify(title: string, body?: string): Promise<true>

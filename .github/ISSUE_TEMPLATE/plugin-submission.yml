@@ -1,0 +1,74 @@
+name: Plugin submission
+description: Get your plugin reviewed and listed in the OpenCognit catalog
+title: "Plugin: "
+labels: ["plugin submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for building a plugin! We review the code at exactly the commit you give here. If it passes,
+        it appears in the catalog for every OpenCognit user, marked as reviewed.
+        For an update, open a new submission with the new commit.
+  - type: input
+    id: repo
+    attributes:
+      label: Repository
+      description: Public https git repository with `opencognit-plugin.json` at the root (or in the folder below)
+      placeholder: https://github.com/you/agent-ping
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: The full 40-character commit hash to review and install
+      placeholder: 3f1c2e9b7d4a…
+    validations:
+      required: true
+  - type: input
+    id: folder
+    attributes:
+      label: Folder (optional)
+      description: Only if the plugin is not at the root of the repository
+      placeholder: plugins/agent-ping
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Commands
+        - Task sources
+        - Notifications
+        - Panels
+        - Themes
+        - Agent tools
+        - Integrations
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What it does and why it needs its permissions
+      description: Name every host in `net` and what the plugin sends there.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Review checklist
+      description: See the README for details.
+      options:
+        - label: Permissions are the smallest that do the job.
+          required: true
+        - label: No obfuscated or minified code without its source in the repository.
+          required: true
+        - label: No data leaves the computer except to the hosts the plugin obviously needs.
+          required: true
+        - label: Tokens only go through secret settings or `opencognit.secrets`, never into storage or the log.
+          required: true
+        - label: Messages to agents are sent only on a clear user action.
+          required: true
+        - label: The README explains what the plugin does and which permissions it needs.
+          required: true
+        - label: The license allows redistribution.
+          required: true

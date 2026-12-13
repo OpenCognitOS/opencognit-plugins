@@ -57,7 +57,8 @@ Put a `preview.png` (1600×1000) next to the manifest; it is shown on the card a
 }
 ```
 
-Types: `text`, `secret`, `number`, `boolean`, `select`. `secret` values are stored in the system keyring and are
+Types: `text`, `secret`, `number`, `boolean`, `select` and `host` ([your own server](#your-own-server-host-setting)).
+`description` (shown under the field) and `placeholder` are optional. `secret` values are stored in the system keyring and are
 never shown again in the app; they have no default. Read them with `opencognit.settings.get()`; when the user
 saves, the plugin gets the event `settings.changed`.
 
