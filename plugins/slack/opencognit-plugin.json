@@ -1,0 +1,60 @@
+{
+  "id": "slack",
+  "name": "Slack",
+  "version": "1.0.0",
+  "description": "A message in your Slack channel when an agent is done or asks something.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/slack",
+  "main": "plugin.js",
+  "permissions": {
+    "sessions": "read",
+    "net": [
+      "hooks.slack.com"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "session.done",
+      "session.question"
+    ],
+    "settings": [
+      {
+        "key": "hook",
+        "label": "Webhook URL",
+        "type": "secret",
+        "description": "Slack app → Incoming Webhooks → Add New Webhook; starts with https://hooks.slack.com/services/"
+      },
+      {
+        "key": "onDone",
+        "label": "When an agent is done",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "onQuestion",
+        "label": "When an agent asks something",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Slack",
+      "description": "Eine Nachricht in deinem Slack-Kanal, wenn ein Agent fertig ist oder etwas fragt.",
+      "settings": {
+        "hook": {
+          "label": "Webhook-Adresse",
+          "description": "Slack-App → Incoming Webhooks → Add New Webhook; beginnt mit https://hooks.slack.com/services/"
+        },
+        "onDone": {
+          "label": "Wenn ein Agent fertig ist"
+        },
+        "onQuestion": {
+          "label": "Wenn ein Agent etwas fragt"
+        }
+      }
+    }
+  }
+}

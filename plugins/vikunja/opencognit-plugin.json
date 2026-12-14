@@ -1,0 +1,83 @@
+{
+  "id": "vikunja",
+  "name": "Vikunja",
+  "version": "1.0.0",
+  "description": "Brings your open Vikunja tasks onto the board; optionally marks them done there. Your own server or vikunja.cloud.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/vikunja",
+  "main": "plugin.js",
+  "permissions": {
+    "tasks": "write",
+    "net": [
+      "app.vikunja.cloud",
+      "{setting:host}"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "task.done"
+    ],
+    "settings": [
+      {
+        "key": "host",
+        "label": "Own Vikunja server (optional)",
+        "type": "host",
+        "placeholder": "todo.example.com",
+        "description": "Leave empty for vikunja.cloud. You confirm the address once."
+      },
+      {
+        "key": "token",
+        "label": "API token",
+        "type": "secret",
+        "description": "Settings → API Tokens → Create; tasks: read all (and update to mark done)"
+      },
+      {
+        "key": "syncDone",
+        "label": "Close it there when the task is done",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "workspace",
+        "label": "Workspace",
+        "type": "text",
+        "description": "Name of the OpenCognit workspace for the tasks; empty = first one"
+      },
+      {
+        "key": "every",
+        "label": "Check every … minutes",
+        "type": "number",
+        "default": 0,
+        "description": "0 = only on command"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Vikunja",
+      "description": "Holt deine offenen Vikunja-Aufgaben ins Board; hakt sie auf Wunsch dort ab. Eigener Server oder vikunja.cloud.",
+      "settings": {
+        "host": {
+          "label": "Eigener Vikunja-Server (optional)",
+          "description": "Leer lassen für vikunja.cloud. Die Adresse bestätigst du einmal."
+        },
+        "token": {
+          "label": "API-Token",
+          "description": "Einstellungen → API-Tokens → Erstellen; Aufgaben: alle lesen (und aktualisieren zum Abhaken)"
+        },
+        "syncDone": {
+          "label": "Dort abschließen, wenn die Aufgabe erledigt ist"
+        },
+        "workspace": {
+          "label": "Workspace",
+          "description": "Name des OpenCognit-Workspace für die Aufgaben; leer = der erste"
+        },
+        "every": {
+          "label": "Alle … Minuten prüfen",
+          "description": "0 = nur per Befehl"
+        }
+      }
+    }
+  }
+}

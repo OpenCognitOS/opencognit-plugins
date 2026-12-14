@@ -1,0 +1,70 @@
+{
+  "id": "openproject",
+  "name": "OpenProject",
+  "version": "1.0.0",
+  "description": "Brings the open OpenProject work packages assigned to you onto the board. OpenProject Cloud or your own server.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/openproject",
+  "main": "plugin.js",
+  "permissions": {
+    "tasks": "write",
+    "net": [
+      "{setting:host}"
+    ]
+  },
+  "contributes": {
+    "settings": [
+      {
+        "key": "host",
+        "label": "OpenProject address",
+        "type": "host",
+        "placeholder": "example.openproject.com",
+        "description": "Your OpenProject Cloud or server address. You confirm it once."
+      },
+      {
+        "key": "token",
+        "label": "API key",
+        "type": "secret",
+        "description": "My account → Access tokens → API → Generate"
+      },
+      {
+        "key": "workspace",
+        "label": "Workspace",
+        "type": "text",
+        "description": "Name of the OpenCognit workspace for the tasks; empty = first one"
+      },
+      {
+        "key": "every",
+        "label": "Check every … minutes",
+        "type": "number",
+        "default": 0,
+        "description": "0 = only on command"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "OpenProject",
+      "description": "Holt dir zugewiesene, offene Arbeitspakete aus OpenProject ins Board. OpenProject Cloud oder eigener Server.",
+      "settings": {
+        "host": {
+          "label": "OpenProject-Adresse",
+          "description": "Deine OpenProject-Cloud- oder Server-Adresse. Du bestätigst sie einmal."
+        },
+        "token": {
+          "label": "API-Schlüssel",
+          "description": "Mein Konto → Zugangs-Token → API → Generieren"
+        },
+        "workspace": {
+          "label": "Workspace",
+          "description": "Name des OpenCognit-Workspace für die Aufgaben; leer = der erste"
+        },
+        "every": {
+          "label": "Alle … Minuten prüfen",
+          "description": "0 = nur per Befehl"
+        }
+      }
+    }
+  }
+}

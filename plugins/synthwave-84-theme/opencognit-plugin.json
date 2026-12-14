@@ -1,0 +1,24 @@
+{
+  "id": "synthwave-84-theme",
+  "name": "SynthWave ’84",
+  "version": "1.0.0",
+  "description": "SynthWave ’84: neon pink, cyan and yellow on a dark purple, for the app, the terminals and the editor.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/synthwave-84-theme",
+  "contributes": {
+    "themes": [
+      {
+        "id": "synthwave-84",
+        "label": "SynthWave ’84",
+        "path": "themes/synthwave-84.json"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "SynthWave ’84",
+      "description": "SynthWave ’84: Neon-Pink, Cyan und Gelb auf dunklem Lila, für App, Terminals und Editor."
+    }
+  }
+}

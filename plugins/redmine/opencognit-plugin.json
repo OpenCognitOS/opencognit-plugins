@@ -1,0 +1,93 @@
+{
+  "id": "redmine",
+  "name": "Redmine",
+  "version": "1.0.0",
+  "description": "Brings the open Redmine issues assigned to you onto the board; optionally closes them when done.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/redmine",
+  "main": "plugin.js",
+  "permissions": {
+    "tasks": "write",
+    "net": [
+      "{setting:host}"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "task.done"
+    ],
+    "settings": [
+      {
+        "key": "host",
+        "label": "Redmine server",
+        "type": "host",
+        "placeholder": "redmine.example.com",
+        "description": "Address of your Redmine. You confirm it once."
+      },
+      {
+        "key": "token",
+        "label": "API key",
+        "type": "secret",
+        "description": "My account → API access key → Show (the REST API must be enabled)"
+      },
+      {
+        "key": "closedStatus",
+        "label": "Status ID for done",
+        "type": "number",
+        "default": 5,
+        "description": "5 is “Closed” in a default Redmine"
+      },
+      {
+        "key": "syncDone",
+        "label": "Close it there when the task is done",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "workspace",
+        "label": "Workspace",
+        "type": "text",
+        "description": "Name of the OpenCognit workspace for the tasks; empty = first one"
+      },
+      {
+        "key": "every",
+        "label": "Check every … minutes",
+        "type": "number",
+        "default": 0,
+        "description": "0 = only on command"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Redmine",
+      "description": "Holt dir zugewiesene, offene Redmine-Tickets ins Board; schließt sie auf Wunsch, wenn sie erledigt sind.",
+      "settings": {
+        "host": {
+          "label": "Redmine-Server",
+          "description": "Adresse deines Redmine. Du bestätigst sie einmal."
+        },
+        "token": {
+          "label": "API-Schlüssel",
+          "description": "Mein Konto → API-Zugriffsschlüssel → Anzeigen (die REST-API muss aktiv sein)"
+        },
+        "closedStatus": {
+          "label": "Status-ID für erledigt",
+          "description": "5 ist „Geschlossen“ in einem Standard-Redmine"
+        },
+        "syncDone": {
+          "label": "Dort abschließen, wenn die Aufgabe erledigt ist"
+        },
+        "workspace": {
+          "label": "Workspace",
+          "description": "Name des OpenCognit-Workspace für die Aufgaben; leer = der erste"
+        },
+        "every": {
+          "label": "Alle … Minuten prüfen",
+          "description": "0 = nur per Befehl"
+        }
+      }
+    }
+  }
+}

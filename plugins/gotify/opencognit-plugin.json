@@ -1,0 +1,82 @@
+{
+  "id": "gotify",
+  "name": "Gotify",
+  "version": "1.0.0",
+  "description": "A push message from your own Gotify server when an agent is done or asks something.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/gotify",
+  "main": "plugin.js",
+  "permissions": {
+    "sessions": "read",
+    "net": [
+      "{setting:host}"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "session.done",
+      "session.question"
+    ],
+    "settings": [
+      {
+        "key": "host",
+        "label": "Gotify server",
+        "type": "host",
+        "placeholder": "push.example.com",
+        "description": "Address of your Gotify server. You confirm it once."
+      },
+      {
+        "key": "token",
+        "label": "App token",
+        "type": "secret",
+        "description": "Gotify → Apps → Create application → token"
+      },
+      {
+        "key": "priority",
+        "label": "Priority of questions",
+        "type": "number",
+        "default": 8,
+        "description": "0–10; finished agents get half of it"
+      },
+      {
+        "key": "onDone",
+        "label": "When an agent is done",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "onQuestion",
+        "label": "When an agent asks something",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Gotify",
+      "description": "Eine Push-Nachricht von deinem eigenen Gotify-Server, wenn ein Agent fertig ist oder etwas fragt.",
+      "settings": {
+        "host": {
+          "label": "Gotify-Server",
+          "description": "Adresse deines Gotify-Servers. Du bestätigst sie einmal."
+        },
+        "token": {
+          "label": "App-Token",
+          "description": "Gotify → Apps → Anwendung erstellen → Token"
+        },
+        "priority": {
+          "label": "Priorität von Fragen",
+          "description": "0–10; fertige Agenten bekommen die Hälfte"
+        },
+        "onDone": {
+          "label": "Wenn ein Agent fertig ist"
+        },
+        "onQuestion": {
+          "label": "Wenn ein Agent etwas fragt"
+        }
+      }
+    }
+  }
+}

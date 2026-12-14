@@ -1,0 +1,71 @@
+{
+  "id": "rocket-chat",
+  "name": "Rocket.Chat",
+  "version": "1.0.0",
+  "description": "A message in your own Rocket.Chat channel when an agent is done or asks something.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/rocket-chat",
+  "main": "plugin.js",
+  "permissions": {
+    "sessions": "read",
+    "net": [
+      "{setting:host}"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "session.done",
+      "session.question"
+    ],
+    "settings": [
+      {
+        "key": "host",
+        "label": "Rocket.Chat server",
+        "type": "host",
+        "placeholder": "chat.example.com",
+        "description": "Address of your server. You confirm it once."
+      },
+      {
+        "key": "hook",
+        "label": "Webhook key",
+        "type": "secret",
+        "description": "Administration → Integrations → Incoming → the part after /hooks/"
+      },
+      {
+        "key": "onDone",
+        "label": "When an agent is done",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "onQuestion",
+        "label": "When an agent asks something",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Rocket.Chat",
+      "description": "Eine Nachricht in deinem eigenen Rocket.Chat-Kanal, wenn ein Agent fertig ist oder etwas fragt.",
+      "settings": {
+        "host": {
+          "label": "Rocket.Chat-Server",
+          "description": "Adresse deines Servers. Du bestätigst sie einmal."
+        },
+        "hook": {
+          "label": "Webhook-Schlüssel",
+          "description": "Administration → Integrationen → Eingehend → der Teil nach /hooks/"
+        },
+        "onDone": {
+          "label": "Wenn ein Agent fertig ist"
+        },
+        "onQuestion": {
+          "label": "Wenn ein Agent etwas fragt"
+        }
+      }
+    }
+  }
+}

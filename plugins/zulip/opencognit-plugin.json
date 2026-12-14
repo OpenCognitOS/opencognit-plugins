@@ -1,0 +1,97 @@
+{
+  "id": "zulip",
+  "name": "Zulip",
+  "version": "1.0.0",
+  "description": "A message in a Zulip stream when an agent is done or asks something; zulipchat.com or your own server.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/zulip",
+  "main": "plugin.js",
+  "permissions": {
+    "sessions": "read",
+    "net": [
+      "{setting:host}"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "session.done",
+      "session.question"
+    ],
+    "settings": [
+      {
+        "key": "host",
+        "label": "Zulip address",
+        "type": "host",
+        "placeholder": "example.zulipchat.com",
+        "description": "Your organization’s address. You confirm it once."
+      },
+      {
+        "key": "email",
+        "label": "Bot email",
+        "type": "text",
+        "description": "Settings → Personal → Bots → Add a new bot (Incoming webhook)"
+      },
+      {
+        "key": "token",
+        "label": "Bot API key",
+        "type": "secret"
+      },
+      {
+        "key": "stream",
+        "label": "Stream",
+        "type": "text",
+        "default": "general"
+      },
+      {
+        "key": "topic",
+        "label": "Topic",
+        "type": "text",
+        "default": "OpenCognit"
+      },
+      {
+        "key": "onDone",
+        "label": "When an agent is done",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "onQuestion",
+        "label": "When an agent asks something",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Zulip",
+      "description": "Eine Nachricht in einem Zulip-Stream, wenn ein Agent fertig ist oder etwas fragt; zulipchat.com oder dein eigener Server.",
+      "settings": {
+        "host": {
+          "label": "Zulip-Adresse",
+          "description": "Adresse deiner Organisation. Du bestätigst sie einmal."
+        },
+        "email": {
+          "label": "Bot-E-Mail",
+          "description": "Einstellungen → Persönlich → Bots → Neuen Bot hinzufügen (Incoming webhook)"
+        },
+        "token": {
+          "label": "Bot-API-Schlüssel"
+        },
+        "stream": {
+          "label": "Stream"
+        },
+        "topic": {
+          "label": "Thema"
+        },
+        "onDone": {
+          "label": "Wenn ein Agent fertig ist"
+        },
+        "onQuestion": {
+          "label": "Wenn ein Agent etwas fragt"
+        }
+      }
+    }
+  }
+}

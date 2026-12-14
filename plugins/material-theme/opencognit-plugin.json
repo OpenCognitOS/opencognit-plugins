@@ -1,0 +1,24 @@
+{
+  "id": "material-theme",
+  "name": "Material",
+  "version": "1.0.0",
+  "description": "Material: the blue-grey Material palette with soft pastel accents, for the app, the terminals and the editor.",
+  "author": "OpenCognit",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/material-theme",
+  "contributes": {
+    "themes": [
+      {
+        "id": "material",
+        "label": "Material",
+        "path": "themes/material.json"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Material",
+      "description": "Material: die blaugraue Material-Palette mit weichen Pastell-Akzenten, für App, Terminals und Editor."
+    }
+  }
+}

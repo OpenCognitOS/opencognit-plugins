@@ -1,0 +1,71 @@
+{
+  "id": "microsoft-teams",
+  "name": "Microsoft Teams",
+  "version": "1.0.0",
+  "description": "A message in a Teams channel when an agent is done or asks something, through a Workflows webhook.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/microsoft-teams",
+  "main": "plugin.js",
+  "permissions": {
+    "sessions": "read",
+    "net": [
+      "{setting:host}"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "session.done",
+      "session.question"
+    ],
+    "settings": [
+      {
+        "key": "host",
+        "label": "Webhook server",
+        "type": "host",
+        "placeholder": "prod-12.westeurope.logic.azure.com",
+        "description": "The address part of the webhook URL, up to the first /. You confirm it once."
+      },
+      {
+        "key": "hook",
+        "label": "Webhook URL",
+        "type": "secret",
+        "description": "Teams → channel → Workflows → “Post to a channel when a webhook request is received” → copy the URL"
+      },
+      {
+        "key": "onDone",
+        "label": "When an agent is done",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "onQuestion",
+        "label": "When an agent asks something",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Microsoft Teams",
+      "description": "Eine Nachricht in einem Teams-Kanal, wenn ein Agent fertig ist oder etwas fragt, über einen Workflows-Webhook.",
+      "settings": {
+        "host": {
+          "label": "Webhook-Server",
+          "description": "Der Adressteil der Webhook-URL bis zum ersten /. Du bestätigst ihn einmal."
+        },
+        "hook": {
+          "label": "Webhook-Adresse",
+          "description": "Teams → Kanal → Workflows → „Bei Eingang einer Webhook-Anforderung in einem Kanal posten“ → Adresse kopieren"
+        },
+        "onDone": {
+          "label": "Wenn ein Agent fertig ist"
+        },
+        "onQuestion": {
+          "label": "Wenn ein Agent etwas fragt"
+        }
+      }
+    }
+  }
+}

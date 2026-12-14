@@ -1,0 +1,70 @@
+{
+  "id": "discord",
+  "name": "Discord",
+  "version": "1.0.0",
+  "description": "A message in your Discord channel when an agent is done or asks something.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/discord",
+  "main": "plugin.js",
+  "permissions": {
+    "sessions": "read",
+    "net": [
+      "discord.com"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "session.done",
+      "session.question"
+    ],
+    "settings": [
+      {
+        "key": "hook",
+        "label": "Webhook URL",
+        "type": "secret",
+        "description": "Channel settings → Integrations → Webhooks → New Webhook → Copy Webhook URL"
+      },
+      {
+        "key": "mention",
+        "label": "Mention me on questions",
+        "type": "text",
+        "description": "Optional: your user ID, so a question pings you"
+      },
+      {
+        "key": "onDone",
+        "label": "When an agent is done",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "onQuestion",
+        "label": "When an agent asks something",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Discord",
+      "description": "Eine Nachricht in deinem Discord-Kanal, wenn ein Agent fertig ist oder etwas fragt.",
+      "settings": {
+        "hook": {
+          "label": "Webhook-Adresse",
+          "description": "Kanal-Einstellungen → Integrationen → Webhooks → Neuer Webhook → Webhook-URL kopieren"
+        },
+        "mention": {
+          "label": "Bei Fragen erwähnen",
+          "description": "Optional: deine Nutzer-ID, damit dich eine Frage anpingt"
+        },
+        "onDone": {
+          "label": "Wenn ein Agent fertig ist"
+        },
+        "onQuestion": {
+          "label": "Wenn ein Agent etwas fragt"
+        }
+      }
+    }
+  }
+}

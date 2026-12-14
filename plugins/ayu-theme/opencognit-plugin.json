@@ -1,0 +1,24 @@
+{
+  "id": "ayu-theme",
+  "name": "Ayu",
+  "version": "1.0.0",
+  "description": "Ayu Dark: deep blue-black with warm orange and yellow, for the app, the terminals and the editor.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/ayu-theme",
+  "contributes": {
+    "themes": [
+      {
+        "id": "ayu-dark",
+        "label": "Ayu",
+        "path": "themes/ayu-dark.json"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Ayu",
+      "description": "Ayu Dark: tiefes Blauschwarz mit warmem Orange und Gelb, für App, Terminals und Editor."
+    }
+  }
+}

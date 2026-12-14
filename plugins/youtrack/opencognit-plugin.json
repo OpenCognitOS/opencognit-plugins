@@ -1,0 +1,93 @@
+{
+  "id": "youtrack",
+  "name": "YouTrack",
+  "version": "1.0.0",
+  "description": "Brings your unresolved YouTrack issues onto the board; optionally resolves them when done. YouTrack Cloud or your own server.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/youtrack",
+  "main": "plugin.js",
+  "permissions": {
+    "tasks": "write",
+    "net": [
+      "{setting:host}"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "task.done"
+    ],
+    "settings": [
+      {
+        "key": "host",
+        "label": "YouTrack address",
+        "type": "host",
+        "placeholder": "example.youtrack.cloud",
+        "description": "Your YouTrack Cloud or server address. You confirm it once."
+      },
+      {
+        "key": "token",
+        "label": "Permanent token",
+        "type": "secret",
+        "description": "Profile → Account Security → New token, scope YouTrack"
+      },
+      {
+        "key": "query",
+        "label": "Search query",
+        "type": "text",
+        "default": "for: me #Unresolved",
+        "description": "Any YouTrack query"
+      },
+      {
+        "key": "syncDone",
+        "label": "Close it there when the task is done",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "workspace",
+        "label": "Workspace",
+        "type": "text",
+        "description": "Name of the OpenCognit workspace for the tasks; empty = first one"
+      },
+      {
+        "key": "every",
+        "label": "Check every … minutes",
+        "type": "number",
+        "default": 0,
+        "description": "0 = only on command"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "YouTrack",
+      "description": "Holt deine offenen YouTrack-Issues ins Board; erledigt sie auf Wunsch dort, wenn sie fertig sind. YouTrack Cloud oder eigener Server.",
+      "settings": {
+        "host": {
+          "label": "YouTrack-Adresse",
+          "description": "Deine YouTrack-Cloud- oder Server-Adresse. Du bestätigst sie einmal."
+        },
+        "token": {
+          "label": "Permanentes Token",
+          "description": "Profil → Kontosicherheit → Neues Token, Bereich YouTrack"
+        },
+        "query": {
+          "label": "Suchanfrage",
+          "description": "Beliebige YouTrack-Suche"
+        },
+        "syncDone": {
+          "label": "Dort abschließen, wenn die Aufgabe erledigt ist"
+        },
+        "workspace": {
+          "label": "Workspace",
+          "description": "Name des OpenCognit-Workspace für die Aufgaben; leer = der erste"
+        },
+        "every": {
+          "label": "Alle … Minuten prüfen",
+          "description": "0 = nur per Befehl"
+        }
+      }
+    }
+  }
+}

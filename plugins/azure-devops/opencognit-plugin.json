@@ -1,0 +1,100 @@
+{
+  "id": "azure-devops",
+  "name": "Azure DevOps Boards",
+  "version": "1.0.0",
+  "description": "Brings the Azure DevOps work items assigned to you onto the board; optionally closes them when done.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/azure-devops",
+  "main": "plugin.js",
+  "permissions": {
+    "tasks": "write",
+    "net": [
+      "dev.azure.com"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "task.done"
+    ],
+    "settings": [
+      {
+        "key": "org",
+        "label": "Organization",
+        "type": "text",
+        "description": "From dev.azure.com/<organization>"
+      },
+      {
+        "key": "project",
+        "label": "Project",
+        "type": "text"
+      },
+      {
+        "key": "token",
+        "label": "Personal access token",
+        "type": "secret",
+        "description": "User settings → Personal access tokens; Work Items: Read (Read & write to close)"
+      },
+      {
+        "key": "doneState",
+        "label": "State for done",
+        "type": "text",
+        "default": "Done",
+        "description": "Done, Closed or Resolved, depending on the process"
+      },
+      {
+        "key": "syncDone",
+        "label": "Close it there when the task is done",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "workspace",
+        "label": "Workspace",
+        "type": "text",
+        "description": "Name of the OpenCognit workspace for the tasks; empty = first one"
+      },
+      {
+        "key": "every",
+        "label": "Check every … minutes",
+        "type": "number",
+        "default": 0,
+        "description": "0 = only on command"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Azure DevOps Boards",
+      "description": "Holt dir zugewiesene Work Items aus Azure DevOps ins Board; schließt sie auf Wunsch, wenn sie erledigt sind.",
+      "settings": {
+        "org": {
+          "label": "Organisation",
+          "description": "Aus dev.azure.com/<organisation>"
+        },
+        "project": {
+          "label": "Projekt"
+        },
+        "token": {
+          "label": "Persönliches Zugriffstoken",
+          "description": "Benutzereinstellungen → Personal access tokens; Work Items: Read (Read & write zum Schließen)"
+        },
+        "doneState": {
+          "label": "Status für erledigt",
+          "description": "Done, Closed oder Resolved, je nach Prozess"
+        },
+        "syncDone": {
+          "label": "Dort abschließen, wenn die Aufgabe erledigt ist"
+        },
+        "workspace": {
+          "label": "Workspace",
+          "description": "Name des OpenCognit-Workspace für die Aufgaben; leer = der erste"
+        },
+        "every": {
+          "label": "Alle … Minuten prüfen",
+          "description": "0 = nur per Befehl"
+        }
+      }
+    }
+  }
+}

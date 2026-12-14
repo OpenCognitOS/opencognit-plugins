@@ -1,0 +1,24 @@
+{
+  "id": "night-owl-theme",
+  "name": "Night Owl",
+  "version": "1.0.0",
+  "description": "Night Owl: a deep night blue made for coding late, for the app, the terminals and the editor.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/night-owl-theme",
+  "contributes": {
+    "themes": [
+      {
+        "id": "night-owl",
+        "label": "Night Owl",
+        "path": "themes/night-owl.json"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Night Owl",
+      "description": "Night Owl: tiefes Nachtblau fürs Programmieren spät abends, für App, Terminals und Editor."
+    }
+  }
+}

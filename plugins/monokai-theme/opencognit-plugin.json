@@ -1,0 +1,24 @@
+{
+  "id": "monokai-theme",
+  "name": "Monokai",
+  "version": "1.0.0",
+  "description": "Dark theme with Monokai’s classic pink, green and yellow, for the app, the terminals and the editor.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/monokai-theme",
+  "contributes": {
+    "themes": [
+      {
+        "id": "monokai",
+        "label": "Monokai",
+        "path": "themes/monokai.json"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Monokai",
+      "description": "Dunkles Design mit den klassischen Monokai-Farben (Pink, Grün, Gelb) für App, Terminals und Editor."
+    }
+  }
+}

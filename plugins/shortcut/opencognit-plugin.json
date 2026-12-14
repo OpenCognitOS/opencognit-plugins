@@ -1,0 +1,59 @@
+{
+  "id": "shortcut",
+  "name": "Shortcut",
+  "version": "1.0.0",
+  "description": "Brings the unfinished Shortcut stories you own onto the board.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/shortcut",
+  "main": "plugin.js",
+  "permissions": {
+    "tasks": "write",
+    "net": [
+      "api.app.shortcut.com"
+    ]
+  },
+  "contributes": {
+    "settings": [
+      {
+        "key": "token",
+        "label": "API token",
+        "type": "secret",
+        "description": "Settings → Your account → API Tokens → Generate"
+      },
+      {
+        "key": "workspace",
+        "label": "Workspace",
+        "type": "text",
+        "description": "Name of the OpenCognit workspace for the tasks; empty = first one"
+      },
+      {
+        "key": "every",
+        "label": "Check every … minutes",
+        "type": "number",
+        "default": 0,
+        "description": "0 = only on command"
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Shortcut",
+      "description": "Holt dir deine offenen Shortcut-Stories ins Board.",
+      "settings": {
+        "token": {
+          "label": "API-Token",
+          "description": "Einstellungen → Dein Konto → API Tokens → Generieren"
+        },
+        "workspace": {
+          "label": "Workspace",
+          "description": "Name des OpenCognit-Workspace für die Aufgaben; leer = der erste"
+        },
+        "every": {
+          "label": "Alle … Minuten prüfen",
+          "description": "0 = nur per Befehl"
+        }
+      }
+    }
+  }
+}

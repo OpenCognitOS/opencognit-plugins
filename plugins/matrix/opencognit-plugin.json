@@ -1,0 +1,82 @@
+{
+  "id": "matrix",
+  "name": "Matrix",
+  "version": "1.0.0",
+  "description": "A message in a Matrix room (Element and others) when an agent is done or asks something; matrix.org or your own homeserver.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/matrix",
+  "main": "plugin.js",
+  "permissions": {
+    "sessions": "read",
+    "net": [
+      "matrix-client.matrix.org",
+      "{setting:host}"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "session.done",
+      "session.question"
+    ],
+    "settings": [
+      {
+        "key": "host",
+        "label": "Own homeserver (optional)",
+        "type": "host",
+        "placeholder": "matrix.example.com",
+        "description": "Leave empty for matrix.org. You confirm the address once."
+      },
+      {
+        "key": "token",
+        "label": "Access token",
+        "type": "secret",
+        "description": "Best of a separate bot account; Element → Settings → Help & About → Access token"
+      },
+      {
+        "key": "room",
+        "label": "Room ID",
+        "type": "text",
+        "description": "Room settings → Advanced → Internal room ID, e.g. !abc123:matrix.org"
+      },
+      {
+        "key": "onDone",
+        "label": "When an agent is done",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "onQuestion",
+        "label": "When an agent asks something",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Matrix",
+      "description": "Eine Nachricht in einem Matrix-Raum (Element und andere), wenn ein Agent fertig ist oder etwas fragt; matrix.org oder dein eigener Homeserver.",
+      "settings": {
+        "host": {
+          "label": "Eigener Homeserver (optional)",
+          "description": "Leer lassen für matrix.org. Die Adresse bestätigst du einmal."
+        },
+        "token": {
+          "label": "Zugriffstoken",
+          "description": "Am besten eines eigenen Bot-Kontos; Element → Einstellungen → Hilfe & Info → Zugriffstoken"
+        },
+        "room": {
+          "label": "Raum-ID",
+          "description": "Raumeinstellungen → Erweitert → Interne Raum-ID, z. B. !abc123:matrix.org"
+        },
+        "onDone": {
+          "label": "Wenn ein Agent fertig ist"
+        },
+        "onQuestion": {
+          "label": "Wenn ein Agent etwas fragt"
+        }
+      }
+    }
+  }
+}

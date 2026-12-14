@@ -348,6 +348,60 @@ function themeScene(list) {
   })
   S.innerHTML = `<div class="tstage${n > 1 ? ' multi' : ''}">${slices.join('')}</div>`
 }
+Object.assign(scenes, {
+  'slack': () => set('#4a154b', `
+    <div class="panel gchat">
+      <div class="s-head"><span class="dot" style="background:#e01e5a"></span>Slack · #dev</div>
+      <div class="gmsg"><span class="av">OC</span><div><div class="nm">OpenCognit <span class="tm">APP · 14:02</span></div><div class="tx">✅ <b>Claude · Login</b> ${L('ist fertig', 'is done')}</div></div></div>
+      <div class="gmsg"><span class="av">OC</span><div><div class="nm">OpenCognit <span class="tm">APP · 14:05</span></div><div class="tx">❓ <b>Codex · API</b> ${L('fragt: REST oder GraphQL?', 'asks: REST or GraphQL?')}</div></div></div>
+    </div>`, 1.45),
+  'discord': () => set('#5865f2', `
+    <div class="panel gchat">
+      <div class="s-head"><span class="dot" style="background:#5865f2"></span>Discord · #agents</div>
+      <div class="gmsg"><span class="av">OC</span><div><div class="nm">OpenCognit <span class="tm">BOT · 14:02</span></div><div class="tx">✅ <b>Claude · Login</b> ${L('ist fertig', 'is done')}</div></div></div>
+      <div class="gmsg"><span class="av">OC</span><div><div class="nm">OpenCognit <span class="tm">BOT · 14:05</span></div><div class="tx">❓ <b>Codex · API</b> ${L('fragt: REST oder GraphQL?', 'asks: REST or GraphQL?')}</div></div></div>
+    </div>`, 1.45),
+  'microsoft-teams': () => set('#4b53bc', `
+    <div class="panel gchat">
+      <div class="s-head"><span class="dot" style="background:#7b83eb"></span>Microsoft Teams · Engineering</div>
+      <div class="gmsg"><span class="av">OC</span><div><div class="nm">OpenCognit <span class="tm">Workflows · 14:02</span></div><div class="tx">✅ <b>Claude · Login</b> ${L('ist fertig', 'is done')}</div></div></div>
+      <div class="gmsg"><span class="av">OC</span><div><div class="nm">OpenCognit <span class="tm">Workflows · 14:05</span></div><div class="tx">❓ <b>Codex · API</b> ${L('fragt: REST oder GraphQL?', 'asks: REST or GraphQL?')}</div></div></div>
+    </div>`, 1.45),
+  'gotify': () => set('#3f8fd2', `
+    <div class="push">
+      <div class="panel pushcard"><div class="pc-top"><span class="pc-ic">G</span>Gotify<span class="pc-tm">${L('jetzt', 'now')}</span></div><b>Codex · API ${L('fragt', 'asks')}</b><span>REST ${L('oder', 'or')} GraphQL?</span></div>
+      <div class="panel pushcard dim"><div class="pc-top"><span class="pc-ic">G</span>Gotify<span class="pc-tm">2 min</span></div><b>Claude · Login ${L('ist fertig', 'is done')}</b></div>
+    </div>`, 1.5),
+  'matrix': () => set('#0dbd8b', `
+    <div class="panel gchat">
+      <div class="s-head"><span class="dot" style="background:#0dbd8b"></span>Matrix · #dev:matrix.org</div>
+      <div class="gmsg"><span class="av">OC</span><div><div class="nm">OpenCognit <span class="tm">bot · 14:02</span></div><div class="tx">✅ <b>Claude · Login</b> ${L('ist fertig', 'is done')}</div></div></div>
+      <div class="gmsg"><span class="av">OC</span><div><div class="nm">OpenCognit <span class="tm">bot · 14:05</span></div><div class="tx">❓ <b>Codex · API</b> ${L('fragt: REST oder GraphQL?', 'asks: REST or GraphQL?')}</div></div></div>
+    </div>`, 1.45),
+  'rocket-chat': () => set('#f5455c', `
+    <div class="panel gchat">
+      <div class="s-head"><span class="dot" style="background:#f5455c"></span>Rocket.Chat · chat.example.com · #dev</div>
+      <div class="gmsg"><span class="av">OC</span><div><div class="nm">OpenCognit <span class="tm">BOT · 14:02</span></div><div class="tx">✅ <b>Claude · Login</b> ${L('ist fertig', 'is done')}</div></div></div>
+      <div class="gmsg"><span class="av">OC</span><div><div class="nm">OpenCognit <span class="tm">BOT · 14:05</span></div><div class="tx">❓ <b>Codex · API</b> ${L('fragt: REST oder GraphQL?', 'asks: REST or GraphQL?')}</div></div></div>
+    </div>`, 1.45),
+  'zulip': () => set('#6492fe', `
+    <div class="panel gchat">
+      <div class="s-head"><span class="dot" style="background:#6492fe"></span>Zulip · general › OpenCognit</div>
+      <div class="gmsg"><span class="av">OC</span><div><div class="nm">OpenCognit <span class="tm">BOT · 14:02</span></div><div class="tx">✅ <b>Claude · Login</b> ${L('ist fertig', 'is done')}</div></div></div>
+      <div class="gmsg"><span class="av">OC</span><div><div class="nm">OpenCognit <span class="tm">BOT · 14:05</span></div><div class="tx">❓ <b>Codex · API</b> ${L('fragt: REST oder GraphQL?', 'asks: REST or GraphQL?')}</div></div></div>
+    </div>`, 1.45),
+  'home-assistant': () => set('#18bcf2', `
+    <div class="push">
+      <div class="panel pushcard"><div class="pc-top"><span class="pc-ic">⌂</span>Home Assistant<span class="pc-tm">${L('jetzt', 'now')}</span></div><b>${L('Automation „Agent fragt“ ausgelöst', 'Automation “Agent asks” triggered')}</b><span>${L('Schreibtischlampe blinkt orange', 'Desk lamp flashes orange')}</span></div>
+      <div class="panel pushcard dim"><div class="pc-top"><span class="pc-ic">⌂</span>Home Assistant<span class="pc-tm">2 min</span></div><b>${L('Automation „Agent fertig“ ausgelöst', 'Automation “Agent done” triggered')}</b><span>${L('Lampe kurz grün', 'Lamp briefly green')}</span></div>
+    </div>`, 1.5),
+  youtrack: source('#ff318c', 'YouTrack · example.youtrack.cloud', [['[WEB-41] ' + L('Passwort-Reset per Mail', 'Password reset by email'), 'Open'], ['[WEB-44] ' + L('Ladezeit Dashboard', 'Dashboard load time'), 'In Progress']]),
+  'azure-devops': source('#0078d4', 'Azure DevOps · shop', [['[Bug 1287] ' + L('Checkout bricht ab', 'Checkout fails'), 'Active'], ['[User Story 1291] ' + L('Gutscheincodes', 'Discount codes'), 'New']]),
+  redmine: source('#b32024', 'Redmine · redmine.example.com', [['[#512] ' + L('Import aus CSV', 'CSV import'), L('Neu', 'New')], ['[#518] ' + L('Fehler im Bericht', 'Report error'), L('In Bearbeitung', 'In progress')]]),
+  openproject: source('#1a67a3', 'OpenProject · example.openproject.com', [['[#203] ' + L('API-Doku ergänzen', 'Extend API docs'), L('In Bearbeitung', 'In progress')], ['[#207] ' + L('Rollenrechte', 'Role permissions'), L('Neu', 'New')]]),
+  shortcut: source('#58b1e4', 'Shortcut · Engineering', [['[sc-88] ' + L('Onboarding-Checkliste', 'Onboarding checklist'), 'In Development'], ['[sc-91] ' + L('Rate Limit der API', 'API rate limit'), 'Ready']]),
+  vikunja: source('#1973ff', 'Vikunja · todo.example.com', [[L('Backups testen', 'Test backups'), L('heute', 'today')], [L('Release-Notizen', 'Release notes'), L('Freitag', 'Friday')]]),
+})
 const themesQ = q.get('themes')
 if (themesQ) themeScene(JSON.parse(decodeURIComponent(escape(atob(themesQ)))))
 else (scenes[id] || scenes.telegram)()

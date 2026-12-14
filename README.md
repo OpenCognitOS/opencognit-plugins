@@ -9,7 +9,7 @@ Plugins run in a sandbox and only get the permissions the user confirms.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-d8b46a)](LICENSE)
 [![API: alpha](https://img.shields.io/badge/API-alpha-d8b46a)](docs/api.md)
-[![Official plugins](https://img.shields.io/badge/official%20plugins-31-d8b46a)](plugins)
+[![Official plugins](https://img.shields.io/badge/official%20plugins-50-d8b46a)](plugins)
 [![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/xASbhwdaS)
 [![Website](https://img.shields.io/badge/website-opencognit.com-d8b46a)](https://opencognit.com)
 
@@ -439,15 +439,15 @@ A listed plugin that later breaks these rules is removed from the catalog.
 
 ## Official plugins
 
-31 plugins by OpenCognit, all MIT. Each folder is a working example.
+50 plugins by OpenCognit, MIT (the Material theme port keeps its Apache-2.0 license). Each folder is a working example.
 
 | Category | Plugins |
 |---|---|
-| Notifications | [webhook-notify](plugins/webhook-notify) (Slack, Discord, ntfy) · [telegram](plugins/telegram) · [pushover](plugins/pushover) · [google-chat](plugins/google-chat) · [mattermost](plugins/mattermost) |
-| Task sources | [todoist](plugins/todoist) · [trello](plugins/trello) · [asana](plugins/asana) · [clickup](plugins/clickup) · [notion-tasks](plugins/notion-tasks) · [sentry-issues](plugins/sentry-issues) · [gitlab-issues](plugins/gitlab-issues) · [gitea-issues](plugins/gitea-issues) · [jira-server](plugins/jira-server) |
+| Notifications | [webhook-notify](plugins/webhook-notify) (Slack, Discord, ntfy) · [telegram](plugins/telegram) · [pushover](plugins/pushover) · [google-chat](plugins/google-chat) · [mattermost](plugins/mattermost) | · [slack](plugins/slack) · [discord](plugins/discord) · [microsoft-teams](plugins/microsoft-teams) · [matrix](plugins/matrix) · [rocket-chat](plugins/rocket-chat) · [zulip](plugins/zulip) · [gotify](plugins/gotify) · [home-assistant](plugins/home-assistant)
+| Task sources | [todoist](plugins/todoist) · [trello](plugins/trello) · [asana](plugins/asana) · [clickup](plugins/clickup) · [notion-tasks](plugins/notion-tasks) · [sentry-issues](plugins/sentry-issues) · [gitlab-issues](plugins/gitlab-issues) · [gitea-issues](plugins/gitea-issues) · [jira-server](plugins/jira-server) | · [youtrack](plugins/youtrack) · [azure-devops](plugins/azure-devops) · [redmine](plugins/redmine) · [openproject](plugins/openproject) · [shortcut](plugins/shortcut) · [vikunja](plugins/vikunja)
 | Reports | [daily-report](plugins/daily-report) · [standup](plugins/standup) · [weekly-report](plugins/weekly-report) |
 | Panels | [notes](plugins/notes) · [dev-toolbox](plugins/dev-toolbox) · [pomodoro](plugins/pomodoro) |
-| Themes | [catppuccin](plugins/catppuccin-theme) · [dracula](plugins/dracula-theme) · [everforest](plugins/everforest-theme) · [github](plugins/github-theme) · [gruvbox](plugins/gruvbox-theme) · [kanagawa](plugins/kanagawa-theme) · [nord](plugins/nord-theme) · [one-dark](plugins/one-dark-theme) · [rose-pine](plugins/rose-pine-theme) · [solarized](plugins/solarized-theme) · [tokyo-night](plugins/tokyo-night-theme) |
+| Themes | [catppuccin](plugins/catppuccin-theme) · [dracula](plugins/dracula-theme) · [everforest](plugins/everforest-theme) · [github](plugins/github-theme) · [gruvbox](plugins/gruvbox-theme) · [kanagawa](plugins/kanagawa-theme) · [nord](plugins/nord-theme) · [one-dark](plugins/one-dark-theme) · [rose-pine](plugins/rose-pine-theme) · [solarized](plugins/solarized-theme) · [tokyo-night](plugins/tokyo-night-theme) | · [ayu](plugins/ayu-theme) · [material](plugins/material-theme) · [monokai](plugins/monokai-theme) · [night-owl](plugins/night-owl-theme) · [synthwave-84](plugins/synthwave-84-theme)
 
 Descriptions and permissions of each one: [`plugins/README.md`](plugins/README.md).
 

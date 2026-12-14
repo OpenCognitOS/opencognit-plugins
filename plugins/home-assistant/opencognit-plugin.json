@@ -1,0 +1,71 @@
+{
+  "id": "home-assistant",
+  "name": "Home Assistant",
+  "version": "1.0.0",
+  "description": "Triggers a Home Assistant automation when an agent is done or asks something: flash a lamp, play a sound, anything.",
+  "author": "OpenCognit",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCognitOS/opencognit-plugins/tree/main/plugins/home-assistant",
+  "main": "plugin.js",
+  "permissions": {
+    "sessions": "read",
+    "net": [
+      "{setting:host}"
+    ]
+  },
+  "contributes": {
+    "events": [
+      "session.done",
+      "session.question"
+    ],
+    "settings": [
+      {
+        "key": "host",
+        "label": "Home Assistant address",
+        "type": "host",
+        "placeholder": "homeassistant.local:8123",
+        "description": "In your home network, e.g. http://homeassistant.local:8123, or your Nabu Casa address. You confirm it once."
+      },
+      {
+        "key": "hook",
+        "label": "Webhook ID",
+        "type": "secret",
+        "description": "The ID of the automation’s webhook trigger"
+      },
+      {
+        "key": "onDone",
+        "label": "When an agent is done",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "onQuestion",
+        "label": "When an agent asks something",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "locales": {
+    "de": {
+      "name": "Home Assistant",
+      "description": "Löst eine Home-Assistant-Automation aus, wenn ein Agent fertig ist oder etwas fragt: Lampe blinken lassen, Ton abspielen, was du willst.",
+      "settings": {
+        "host": {
+          "label": "Home-Assistant-Adresse",
+          "description": "Im Heimnetz z. B. http://homeassistant.local:8123, oder deine Nabu-Casa-Adresse. Du bestätigst sie einmal."
+        },
+        "hook": {
+          "label": "Webhook-ID",
+          "description": "Die ID des Webhook-Auslösers der Automation"
+        },
+        "onDone": {
+          "label": "Wenn ein Agent fertig ist"
+        },
+        "onQuestion": {
+          "label": "Wenn ein Agent etwas fragt"
+        }
+      }
+    }
+  }
+}
